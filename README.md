@@ -6,10 +6,10 @@
 > 不是把分析做满、把工具用全，而是**有边界地辅助思考**。
 
 [![GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-GitHub%20Pages-1f5fa8)](https://gooooddayy.github.io/L1mind/)
-[![Release](https://img.shields.io/badge/release-v1.3.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
+[![Release](https://img.shields.io/badge/release-v1.4.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
 
-**语言**：简体中文（主）· English（[见文末](#english)）  
-**AI Skill 下载即用**：[`dist/l1mind-skill-v1.3.0.zip`](dist/l1mind-skill-v1.3.0.zip)
+**语言**：简体中文（主）· [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)  
+**AI Skill 下载即用**：[`dist/l1mind-skill-v1.4.0.zip`](dist/l1mind-skill-v1.4.0.zip)
 
 ---
 
@@ -28,7 +28,7 @@
 - [关键词 · Keywords](#关键词--keywords)
 - [目录结构](#目录结构)
 - [授权 License](#授权-license)
-- [English](#english)
+- [语言 / Languages](#语言--languages)
 
 ---
 
@@ -49,13 +49,14 @@
 
 ```bash
 # 1) 下载并解压
-#    dist/l1mind-skill-v1.3.0.zip  → 解压后得到 l1mind/ 文件夹
-# 2) 放到技能目录（Windows）
+#    dist/l1mind-skill-v1.4.0.zip  → 解压后得到 l1mind/（主技能）与 l1mind-role-growth/（岗位子技能，可选）
+# 2) 放到技能目录（Windows；岗位子技能 l1mind-role-growth/ 放同级目录即可，不装也能用主技能）
 #    C:\Users\<用户名>\.workbuddy\skills\l1mind\
 #    目录内应有：SKILL.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html（另含 LICENSE、LICENSE-CONTENT 两份协议）
 # 3) 重启 WorkBuddy，技能列表出现「L1思考执行体系（l1mind）」
 # 4) 验证（可选）
 python scripts/lookup.py stats
+python scripts/lookup.py route "该不该换工作"
 ```
 
 装好后直接问它：「帮我按 L1 的流程分析一下该不该换工作」
@@ -143,6 +144,7 @@ python scripts/lookup.py stats
 `l1mind` Skill = `SKILL.md`（口径与用法）+ `scripts/lookup.py`（零依赖只读查询）+ `assets/`（总控快照，兜底数据源）。
 
 ```bash
+python scripts/lookup.py route "该不该换工作"                     # 一句话路由：是否走链路 / 建议档位 / 候选池 / 1 主 1 备 1 验
 python scripts/lookup.py stats                                  # 1561 / 266 / 132 / 229 + 6×6 + kind 分布
 python scripts/lookup.py search 漏斗 --d 岗位 --limit 20         # 检索矩阵 + 卡库（★=有解剖卡）
 python scripts/lookup.py pool --f 2 --l 4                        # 锁定主用途列后的跨行候选池
@@ -151,7 +153,7 @@ python scripts/lookup.py versions                                # 九档默认�
 python scripts/lookup.py sync                                    # 主文件改后刷新 assets 快照
 ```
 
-- 数据源优先级：`--html 路径` → 环境变量 `SZXT_HTML` → 主文件固定路径 → `assets/` 快照（换机器也能用）。
+- 数据源优先级：`--html 路径` → 环境变量 `SZXT_HTML` → `assets/` 快照（随包自带，换机器也能用）。
 - 支持过滤：`--l 层`、`--f 用途列`、`--d 领域`（如 `--d 岗位` 查全部岗位条目）、`--limit`。
 
 ## 14 页总控一览
@@ -179,6 +181,7 @@ python scripts/lookup.py sync                                    # 主文件改�
 
 ## 版本迭代记录
 
+- **v1.4.0**（2026-12-28）Skill 升至 1.4：新增 `lookup.py route` 一句话路由（是否走链路 / 建议档位 / 候选池 / 1 主 1 备 1 验，支持英文问法）；skill 去除本机绝对路径、只读随包 `assets/` 快照；仓库改为 `skills/l1mind/` 标准布局并新增岗位子技能 `l1mind-role-growth`（增长运营 54 条）；加 `.claude-plugin/` 清单与 `docs/validation.md` 自检记录；README 多语言（中文主 + EN / JA / KO / ES）。
 - **v1.3.0**（2026-12-28）新增 ⑬ 系统手册（10 节：介绍 / 原理 / 功能 / 流程 / 结构 / 用法 / 边界 / 版本 / 踩坑 / 节点取舍）；总控 14 页；Skill 1.3.0（`l1mind`）；双协议授权：代码 MIT + 内容 CC BY-NC-SA 4.0。
 - **v1.2.0**（2026-12-28）补芒格 100 中体系无对应的 36 条（1304→1340）；新增岗位经验 221 条 / 57 岗位 / 7 族（→1561）；新增 ⓪ 总览、⑫ 岗位经验地图；卡库 kind 统一 8 类；补「扫全 / 落单」「备不是验」口径。
 - **v1.1.0**（2026-12-27）清 21 条同物异名重复；删重复 `MVP 最小可行产品`；L2 `风险转移`→`群体冒险转移`；补 16 张卡 296 段标签；layer 动态生成；九档 tools 悬空名修正；建立 skill。
@@ -195,28 +198,34 @@ python scripts/lookup.py sync                                    # 主文件改�
 ```
 L1mind/
 ├─ index.html                              ← 总控网页（14 页内嵌，GitHub Pages 首页，1.3 MB 单文件）
-├─ skill/
-│  ├─ SKILL.md                             ← Skill 说明书（口径 + 用法 + 命令）
-│  ├─ scripts/lookup.py                    ← 零依赖只读查询（stats/search/pool/card/versions/sync）
-│  └─ assets/思考执行体系·单文件总控.html      ← 总控快照（与 index.html 同源）
+├─ skills/
+│  ├─ l1mind/                              ← 主技能
+│  │  ├─ SKILL.md                          ← Skill 说明书（口径 + 用法 + 命令）
+│  │  ├─ scripts/lookup.py                 ← 零依赖只读查询（route/stats/search/pool/card/versions/sync）
+│  │  └─ assets/思考执行体系·单文件总控.html   ← 总控快照（与 index.html 同源）
+│  └─ l1mind-role-growth/SKILL.md          ← 岗位子技能：增长运营 54 条
+├─ .claude-plugin/                         ← 插件清单（plugin.json / marketplace.json）
 ├─ dist/
-│  └─ l1mind-skill-v1.3.0.zip              ← Skill 打包（解压得到 l1mind/ 文件夹），已在 Release 发布
+│  └─ l1mind-skill-v1.4.0.zip              ← Skill 打包（解压得到 l1mind/ + l1mind-role-growth/），已在 Release 发布
 ├─ docs/
 │  ├─ competitive-analysis.md              ← 竞品分析与调研
 │  ├─ growth-playbook.md                   ← 曝光 / SEO / 关键词作战表
+│  ├─ validation.md                        ← v1.4 自检记录（数据一致性 / route 用例 / 已知局限）
 │  ├─ preview-*.png                        ← 页面预览图
 │  └─ social-preview-1280x640.png          ← 仓库分享封面（Social preview）
 ├─ LICENSE                                 ← 代码协议：MIT
 ├─ LICENSE-CONTENT                         ← 内容协议：CC BY-NC-SA 4.0
-└─ README.md
+├─ README.md                               ← 中文主文件
+├─ README.en.md · README.ja.md · README.ko.md · README.es.md   ← 多语言版本
+└─ 思考执行体系·单文件总控.html              ← 总控同源副本（与 index.html 同 MD5）
 ```
 
 ## 授权 License
 
 | 部分 | 覆盖范围 | 协议 |
 |---|---|---|
-| **代码** | `skill/scripts/lookup.py`、`index.html` 的脚本与样式 | [MIT](LICENSE) |
-| **内容** | 矩阵 1561 件数据、229 张解剖卡、57 岗位经验、系统手册、页面文案、`skill/SKILL.md`、`docs/` 文档与预览图 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
+| **代码** | `skills/l1mind/scripts/lookup.py`、`index.html` 的脚本与样式 | [MIT](LICENSE) |
+| **内容** | 矩阵 1561 件数据、229 张解剖卡、57 岗位经验、系统手册、页面文案、`skills/l1mind/SKILL.md`、`skills/l1mind-role-growth/SKILL.md`、`docs/` 文档与预览图 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
 
 - **免费（非商业）**：个人学习、研究、非商业分享与修改 —— 须署名、注明是否改动、衍生作品按同协议共享。
 - **需要商业授权**：企业内训、付费课程 / 社群、对外商业服务、SaaS 或商业产品集成 —— 到 [Issues](https://github.com/gooooddayy/L1mind/issues) 留言或通过 [@gooooddayy](https://github.com/gooooddayy) 联系。CC 授权是非独占的，著作权人可另行授权。
@@ -226,30 +235,14 @@ L1mind/
 
 ---
 
-## English
+## 语言 / Languages
 
-**L1mind — an offline, single-file "Thinking-Execution System" + an AI agent skill that turns "thinking it through" into a 10-step, gate-checked process.**
+| 语言 | 文件 | 说明 |
+|---|---|---|
+| **简体中文（主）** | `README.md` | 本文件，内容最全，优先更新 |
+| English | [README.en.md](README.en.md) | Full English README |
+| 日本語 | [README.ja.md](README.ja.md) | 日本語版 README |
+| 한국어 | [README.ko.md](README.ko.md) | 한국어 README |
+| Español | [README.es.md](README.es.md) | README en español |
 
-It ships in two forms:
-
-- **`index.html`** — a 14-page, zero-dependency, single-file web app (~1.3 MB, opens straight in a browser, no network needed; rules are stored in your own browser).
-- **`l1mind` skill** — a folder with `SKILL.md`, a zero-dependency lookup CLI (`scripts/lookup.py`) and a snapshot of the web app. Unzip [`dist/l1mind-skill-v1.3.0.zip`](dist/l1mind-skill-v1.3.0.zip) into your agent's skills directory (e.g. `~/.workbuddy/skills/l1mind/`) and restart.
-
-**The 10-step process**
-
-`0 tier → 01 define → 01.5 mandate → 02 choose flow → 03 arm tools (1 primary + 1 backup + 1 independent verifier) → 04A diverge → Gate C → 04B converge → 05 error gate → 06 three-layer output`
-
-**What's inside**
-
-- **1561 entries in a 6-layer × 6-use matrix** (explain · decompose · generate · choose · prevent-error · warn): 1340 general tools / models (incl. 36 Munger-100 models added to complete the set) + **221 role playbooks across 57 roles in 7 families**.
-- **229 anatomy cards** with 23 fields each: premises, boundaries, failure conditions, costs, verification criteria.
-- **9 decision tiers (V1–V9)** and **1 primary + 1 backup + 1 independent verifier** — three different sources, so a backup can't double as the verifier (guards against tool misuse, single-tool bias and self-confirmation).
-- **Gates that stop sloppy shortcuts**: a convergence gate that blocks premature convergence, a tri-state error gate, and a mandatory "stop-proof sentence" if you stop early: *"doing X next would not change Y, because Z"*.
-- **57-role experience map** (7 families): different roles share the same craft — some lean toward conversion, some toward retention, some toward efficiency, some toward risk control.
-- **Zero-dependency lookup CLI** for agents: `stats / search / pool / card / versions / sync`.
-
-**Docs**: [competitive analysis](docs/competitive-analysis.md) · [growth playbook](docs/growth-playbook.md)
-
-**License**: code [MIT](LICENSE) · content [CC BY-NC-SA 4.0](LICENSE-CONTENT). Personal / non-commercial use is free with attribution; commercial use (corporate training, paid courses, client work, SaaS or product integration) needs a separate commercial license — open an issue.
-
-**Keywords**: mental models, thinking models, decision-making framework, cognitive bias checklist, second brain, AI agent skill, WorkBuddy skill, Claude Code skill, single-file HTML, offline, Chinese, Munger 100 mental models, role playbooks, decision journal, problem-solving framework.
+> 译文如与中文主文件有出入，以中文主文件为准。 / If a translation differs from the Chinese master, the Chinese master wins.

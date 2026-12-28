@@ -4241,6 +4241,7 @@ body{margin:0;background:#f6f7f9;color:#1c2430;font-family:"PingFang SC","Micros
 </ol>
 <h3>怎么用 skill（WorkBuddy）</h3>
 <ul>
+<li><code>python scripts/lookup.py route "该不该换工作"</code>：一句话路由——先判是否该走链路（不适用输出 <code>NONE</code>）→ 建议档位 V1–V9 → 候选池 → 1 主 1 备 1 验建议。</li>
 <li><code>python scripts/lookup.py stats</code>：1561 / 266 / 主领域 / 229，6×6 与 kind 分布。</li>
 <li><code>python scripts/lookup.py search 漏斗 --d 岗位 --limit 20</code>；<code>search 留存 --l 4 --f 4</code>。</li>
 <li><code>python scripts/lookup.py pool --f 2 --l 4</code>：锁定用途列后的跨行候选池。</li>
@@ -4287,6 +4288,7 @@ body{margin:0;background:#f6f7f9;color:#1c2430;font-family:"PingFang SC","Micros
 <div class="it"><span class="ver">v1.1 · 清重与校正</span><span class="date">2026-12-27</span><p>清 21 条同物异名重复（1326→1305）；x 脏值清零；删重复的 <code>MVP 最小可行产品</code> 留 <code>MVP 最小化可执行</code>（1305→1304、230→229）；L2 <code>风险转移</code>→<code>群体冒险转移</code>；16 张卡 296 段补「标签:」前缀；卡 layer 改为由 layerOf 动态生成；九档 tools 三处悬空名修正；建立 skill 1.0。</p></div>
 <div class="it"><span class="ver">v1.2 · 补全与两新页</span><span class="date">2026-12-28</span><p>芒格 100 中补入 36 条（1304→1340）；新增岗位经验 221 条 / 57 岗位 / 7 大族（→1561）；新增 ⓪ 一页看全链路、⑫ 岗位经验地图；卡库 kind/kind2 统一 8 类规范值；岗位条目用途列校准 59 条；补「先扫全 · 再落单」「备不是验」口径；skill 1.1、1.2。</p></div>
 <div class="it"><span class="ver">v1.3 · 手册与收口</span><span class="date">2026-12-28</span><p>新增 ⑬ 系统手册（本页）；全站由 14 页同步为 14 页；skill 升至 1.3 并把查询口径、版本记录对齐到本版；临时脚本与本轮过程文件清理，只保留总控 HTML 与 skill。</p></div>
+<div class="it"><span class="ver">v1.4 · Skill 入口与多语言</span><span class="date">2026-12-28</span><p>skill 升至 1.4：新增 <code>lookup.py route</code> 一句话路由（是否走链路 / 建议档位 / 候选池 / 1 主 1 备 1 验）；skill 内本机绝对路径全部移除、只读随包 <code>assets/</code> 快照；仓库改为 <code>skills/l1mind/</code> 标准布局并加岗位子技能 <code>l1mind-role-growth</code>（增长运营 54 条）；新增 <code>docs/validation.md</code> 自检记录；README 多语言（中文主 + EN / JA / KO / ES）。</p></div>
 </div>
 <p class="sub" style="margin-left:0">维护口径：矩阵与卡库是数据段（<code>const DATA = [...]</code>），改数只改数据；页是内嵌 docsrc（<code>text/plain</code> 脚本块），新增页要同步 外壳 LOOP / 按钮 / 架构速查 / 页数文案；规则默认值在 ⑪，但用户本机已存 <code>wb_rules_v1</code> 时以本机为准。</p>
 </div>

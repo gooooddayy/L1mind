@@ -1,0 +1,27 @@
+{
+  "name": "l1mind",
+  "description": "L1 思考执行体系 (L1mind): an offline, single-file thinking & decision system plus an agent skill that turns \"thinking it through\" into a 10-step, gate-checked process — nine decision tiers (V1–V9), 1561 thinking tools in a 6-layer × 6-use matrix, 229 anatomy cards, 1 primary + 1 backup + 1 independent verifier, and a zero-dependency lookup CLI (route / stats / search / pool / card / versions). Ships the main skill l1mind and the growth-operations role pack l1mind-role-growth (54 plays). 中文为主，附英文说明。",
+  "version": "1.4.0",
+  "author": {
+    "name": "gooooddayy",
+    "url": "https://github.com/gooooddayy"
+  },
+  "homepage": "https://gooooddayy.github.io/L1mind/",
+  "repository": "https://github.com/gooooddayy/L1mind",
+  "license": "MIT (code) / CC-BY-NC-SA-4.0 (content) — see LICENSE and LICENSE-CONTENT",
+  "keywords": [
+    "thinking",
+    "mental-models",
+    "decision-making",
+    "decision-framework",
+    "problem-solving",
+    "cognitive-bias",
+    "pre-mortem",
+    "second-brain",
+    "agent-skills",
+    "chinese",
+    "offline",
+    "single-file-html"
+  ],
+  "skills": ["skills/"]
+}

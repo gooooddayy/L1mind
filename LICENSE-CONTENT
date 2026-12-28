@@ -6,15 +6,16 @@ Scope / 适用范围
 The following materials ("the Content") are licensed under the Creative Commons
 Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0):
   - All text, data and diagram content embedded in index.html and
-    skill/assets/思考执行体系·单文件总控.html: the 1561-entry tool matrix, the 229 anatomy
+    skills/l1mind/assets/思考执行体系·单文件总控.html: the 1561-entry tool matrix, the 229 anatomy
     cards, the 57-role experience map, the system manual, rule presets and page copy.
-  - skill/SKILL.md
-  - Documents and preview images under docs/
+  - skills/l1mind/SKILL.md
+  - skills/l1mind-role-growth/SKILL.md
+  - Documents and preview images under docs/ and the README.*.md files
   - The same content as contained in packages under dist/
 
-Program code (the scripts and styles of the HTML page, and skill/scripts/lookup.py)
-is licensed under the MIT License (see LICENSE). Where a file mixes both, the code
-is MIT and the content is CC BY-NC-SA 4.0.
+Program code (the scripts and styles of the HTML page, and
+skills/l1mind/scripts/lookup.py) is licensed under the MIT License (see LICENSE).
+Where a file mixes both, the code is MIT and the content is CC BY-NC-SA 4.0.
 
 You are free to:
   Share — copy and redistribute the material in any medium or format
