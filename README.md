@@ -32,7 +32,7 @@
 - [版本迭代记录](#版本迭代记录)
 - [关键词 · Keywords](#关键词--keywords)
 - [目录结构](#目录结构)
-- [声明与转载](#声明与转载)
+- [授权 License](#授权-license)
 - [English](#english)
 
 ---
@@ -202,7 +202,7 @@ python scripts/lookup.py sync                                    # 主文件改�
 
 ## 版本迭代记录
 
-- **v1.3.0**（2026-12-28）新增 ⑬ 系统手册（10 节：介绍 / 原理 / 功能 / 流程 / 结构 / 用法 / 边界 / 版本 / 踩坑 / 节点取舍）；总控 14 页；Skill 1.3.0（`l1mind`）。
+- **v1.3.0**（2026-12-28）新增 ⑬ 系统手册（10 节：介绍 / 原理 / 功能 / 流程 / 结构 / 用法 / 边界 / 版本 / 踩坑 / 节点取舍）；总控 14 页；Skill 1.3.0（`l1mind`）；双协议授权：代码 MIT + 内容 CC BY-NC-SA 4.0。
 - **v1.2.0**（2026-12-28）补芒格 100 中体系无对应的 36 条（1304→1340）；新增岗位经验 221 条 / 57 岗位 / 7 族（→1561）；新增 ⓪ 总览、⑫ 岗位经验地图；卡库 kind 统一 8 类；补「扫全 / 落单」「备不是验」口径。
 - **v1.1.0**（2026-12-27）清 21 条同物异名重复；删重复 `MVP 最小可行产品`；L2 `风险转移`→`群体冒险转移`；补 16 张卡 296 段标签；layer 动态生成；九档 tools 悬空名修正；建立 skill。
 - **v1.0.0**（2026-12-26）11 页无损合并为单文件总控（矩阵 1326 / 卡库 230 / 规则中心）。
@@ -227,15 +227,25 @@ L1mind/
 ├─ docs/
 │  ├─ competitive-analysis.md              ← 竞品分析与调研
 │  ├─ growth-playbook.md                   ← 曝光 / SEO / 关键词作战表
-│  └─ preview-*.png                        ← 页面预览图
+│  ├─ preview-*.png                        ← 页面预览图
+│  └─ social-preview-1280x640.png          ← 仓库分享封面（Social preview）
+├─ LICENSE                                 ← 代码协议：MIT
+├─ LICENSE-CONTENT                         ← 内容协议：CC BY-NC-SA 4.0
 └─ README.md
 ```
 
-## 声明与转载
+## 授权 License
 
+| 部分 | 覆盖范围 | 协议 |
+|---|---|---|
+| **代码** | `skill/scripts/lookup.py`、`index.html` 的脚本与样式 | [MIT](LICENSE) |
+| **内容** | 矩阵 1561 件数据、229 张解剖卡、57 岗位经验、系统手册、页面文案、`skill/SKILL.md`、`docs/` 文档与预览图 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
+
+- **免费（非商业）**：个人学习、研究、非商业分享与修改 —— 须署名、注明是否改动、衍生作品按同协议共享。
+- **需要商业授权**：企业内训、付费课程 / 社群、对外商业服务、SaaS 或商业产品集成 —— 到 [Issues](https://github.com/gooooddayy/L1mind/issues) 留言或通过 [@gooooddayy](https://github.com/gooooddayy) 联系。CC 授权是非独占的，著作权人可另行授权。
+- **署名格式**：`L1mind · L1 思考执行体系 — https://github.com/gooooddayy/L1mind （CC BY-NC-SA 4.0）`
 - 本项目为个人方法论文档与工具集，不构成投资、法律、医疗、心理等专业意见；重要决定请咨询相应专业人士。
 - 单文件网页纯本地运行、不联网、不上传任何数据；规则只保存在你自己的浏览器里。
-- 内容可自由阅读、学习与分享；转载请注明出处并保留仓库链接。
 
 ---
 
@@ -256,5 +266,7 @@ A 14-page, zero-dependency HTML (`index.html`, ~1.3 MB) plus an agent skill (`l1
 - **Zero-dependency lookup CLI** for agents: `stats / search / pool / card / versions / sync`.
 
 **Try it**: <https://gooooddayy.github.io/L1mind/> · **Skill zip**: [`dist/l1mind-skill-v1.3.0.zip`](dist/l1mind-skill-v1.3.0.zip) · **Docs**: [competitive analysis](docs/competitive-analysis.md) · [growth playbook](docs/growth-playbook.md)
+
+**License**: code [MIT](LICENSE) · content [CC BY-NC-SA 4.0](LICENSE-CONTENT). Personal / non-commercial use is free with attribution; commercial use (corporate training, paid courses, client work, SaaS or product integration) needs a separate commercial license — open an issue.
 
 **Keywords**: mental models, thinking models, decision-making framework, cognitive bias checklist, second brain, AI agent skill, WorkBuddy skill, Claude Code skill, single-file HTML, offline, Chinese, Munger 100 mental models, role playbooks.
