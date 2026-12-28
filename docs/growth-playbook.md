@@ -8,11 +8,11 @@
 | 搜索意图（用户在搜什么） | 主关键词 | 长尾关键词 | README 落点 |
 |---|---|---|---|
 | 找思维模型清单 | 思维模型、mental models、thinking models | 查理芒格 100 个思维模型、多元思维模型、Munger 100 mental models、认知偏差 checklist | 标题、首段、矩阵节、Keywords 节、English 节 |
-| 找决策 / 分析流程 | 决策框架、决策流程、decision-making framework、problem-solving framework | 决策日志、二阶思考、归零风险、红队、事前验尸、截停举证句 | 十步流程节、九档节、对比表 |
-| 找能装进 AI 的思考 Skill | AI Skill、Agent Skill、Claude Code Skill、WorkBuddy Skill | thinking skills、agent skills、claude skills mental models、prompt 工程 | AI Skill 节、快速开始方式三、English 节 |
+| 找决策 / 分析流程 | 决策框架、决策流程、decision-making framework、problem-solving framework | 决策日志、二阶思考、归零风险、红队、事前验尸、截停举证句 | 十步流程节、九档节、配工具节 |
+| 找能装进 AI 的思考 Skill | AI Skill、Agent Skill、Claude Code Skill、WorkBuddy Skill | thinking skills、agent skills、claude skills mental models、prompt 工程 | 快速开始节、AI Skill 节、English 节 |
 | 找岗位打法 / 行业经验 | 岗位经验、运营转化漏斗、用户生命周期、留存曲线 | 用户思维、RFM、NPS、私域运营、客户成功、供应链、财务 BP | 岗位经验地图节 |
-| 找离线 / 单文件工具 | 单文件、离线网页、不联网、single-file HTML | 零依赖、本地、second brain、个人方法论、知识库 | 快速开始节、徽章、English 节 |
-| 找同类项目对比 | 思维模型工具、思考工具库 | untools 替代、thinking toolkit | 与同类项目对比节、docs/competitive-analysis.md |
+| 找离线 / 单文件工具 | 单文件、离线网页、不联网、single-file HTML | 零依赖、本地、second brain、个人方法论、知识库 | 首段、14 页总控一览、目录结构、English 节 |
+| 找同类项目对比 | 思维模型工具、思考工具库 | untools 替代、thinking toolkit | 差异句（14 页总控一览之后）、docs/competitive-analysis.md |
 
 ## 2. 仓库元信息（About 栏，站内 SEO 权重最高）
 
@@ -27,9 +27,9 @@
 
 1. **首行标题**：`# L1 思考执行体系 · L1mind` —— 中文名 + 英文名并列，两个搜索词都命中仓库名。
 2. **首段加粗句**：先给价值（「把想清楚拆成 10 步可验收的流程」）+ 规模数字（1561 件），再给关键词。
-3. **徽章**：Pages / Release / 1561 tools / 229 cards / 57 roles / single-file offline —— 徽章文字本身就是关键词。
-4. **目录**：14 个二级标题覆盖 6 类搜索意图，GitHub 自动生成锚点目录，利于 Google 抓取片段。
-5. **对比表**：列出竞品仓库名并链接，蹭「同类项目」搜索与外链。
+3. **徽章**：GitHub Pages（指向在线页）/ Release（指向 v1.3.0 附件）—— 徽章同时是导航与关键词；规模数字 1561 / 229 / 57 放在首段与正文。
+4. **目录**：15 个二级标题覆盖 6 类搜索意图，GitHub 自动生成锚点目录，利于 Google 抓取片段。
+5. **差异句**：14 页总控一览后用一句话点明五件套差异，详细对比放 `docs/competitive-analysis.md`。
 6. **关键词节**：中英双语关键词一行流，覆盖 README 正文没自然出现的长尾词（不反复堆砌）。
 7. **English 节**：英文摘要 + 英文关键词，承接英文搜索。
 8. **`docs/competitive-analysis.md`、`docs/growth-playbook.md`**：给外部引用与二次传播提供内容。
@@ -43,7 +43,7 @@
 | 3 | Skill 目录站 | 向 skills.dawsondx.top、ai-powered.com 等目录提交 | 垂直流量 |
 | 4 | 中文社区 | 少数派 / 即刻 / 知乎 / V2EX 发「我做了个给 AI 用的思考执行 Skill」帖 | 首批种子用户 |
 | 5 | 英文社区 | Hacker News (Show HN)、Reddit r/ClaudeAI / r/mentalmodels、Product Hunt | 破圈曝光（需先有英文 README 与 GIF） |
-| 6 | Release 分发 | 每个版本发 Release + zip，标题写「L1mind vX.Y.Z — 1561 thinking tools + AI skill」 | 订阅者通知 + 版本页收录 |
+| 6 | Release 分发 | 每个版本发 Release + zip，标题写「L1mind Skill vX.Y.Z — 1561 件思考工具」 | 订阅者通知 + 版本页收录 |
 
 ## 5. 发布检查清单（每次发版）
 

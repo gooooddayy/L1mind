@@ -52,7 +52,7 @@
 #    dist/l1mind-skill-v1.3.0.zip  → 解压后得到 l1mind/ 文件夹
 # 2) 放到技能目录（Windows）
 #    C:\Users\<用户名>\.workbuddy\skills\l1mind\
-#    目录内应有：SKILL.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html
+#    目录内应有：SKILL.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html（另含 LICENSE、LICENSE-CONTENT 两份协议）
 # 3) 重启 WorkBuddy，技能列表出现「L1思考执行体系（l1mind）」
 # 4) 验证（可选）
 python scripts/lookup.py stats
@@ -110,7 +110,7 @@ python scripts/lookup.py stats
 | L6 | 操作层 · 清单与动作 | 现在做什么 | 155 |
 
 - 横轴 6 个用途列：`解释 / 拆解 / 生成 / 选择 / 防错 / 警示`；一件工具可挂多列；跨层兼挂（`x`）266 件。
-- **1561 件** = 通用工具 / 模型 1340 条＋ 岗位经验 221 条。
+- **1561 件** = 通用工具 / 模型 1340 条 ＋ 岗位经验 221 条。
 - **229 张 23 格解剖卡**：前提、边界、失效条件、语义 / 推论 / 隐含假设 / 价值含义、使用成本、检验标准——与矩阵 层 / 用途列 / 领域 / 兼层 0 差异。
 - 卡库类型统一 8 类规范值：概念隐喻 / 思维模型 / 分析框架 / 方法论 / 决策框架 / 检查清单 / 形式化模型 / 元层·范式（伞形术语）。
 
@@ -175,7 +175,7 @@ python scripts/lookup.py sync                                    # 主文件改�
 
 ![总览页预览](docs/preview-overview.png)
 
-L1mind 的差异是**工具库存 × 互补制衡的选器机制 × 带闸门的执行流程 × 岗位经验 × 单文件离线**五件套。
+> 与同类项目相比，L1mind 的差异是**工具库存 × 互补制衡的选器机制 × 带闸门的执行流程 × 岗位经验 × 单文件离线**五件套。
 
 ## 版本迭代记录
 
@@ -228,22 +228,28 @@ L1mind/
 
 ## English
 
-**L1mind — a single-file, offline "Thinking-Execution System" + an AI agent skill.**
+**L1mind — an offline, single-file "Thinking-Execution System" + an AI agent skill that turns "thinking it through" into a 10-step, gate-checked process.**
 
-A 14-page, zero-dependency HTML (`index.html`, ~1.3 MB) plus an agent skill (`l1mind`) that turns "thinking clearly" into a 10-step, gate-checked process:
+It ships in two forms:
 
-`0 tier → 01 define → 01.5 mandate → 02 choose flow → 03 arm tools (1 primary + 1 backup + 1 falsifier) → 04A diverge → Gate C → 04B converge → 05 error gate → 06 three-layer output`
+- **`index.html`** — a 14-page, zero-dependency, single-file web app (~1.3 MB, opens straight in a browser, no network needed; rules are stored in your own browser).
+- **`l1mind` skill** — a folder with `SKILL.md`, a zero-dependency lookup CLI (`scripts/lookup.py`) and a snapshot of the web app. Unzip [`dist/l1mind-skill-v1.3.0.zip`](dist/l1mind-skill-v1.3.0.zip) into your agent's skills directory (e.g. `~/.workbuddy/skills/l1mind/`) and restart.
+
+**The 10-step process**
+
+`0 tier → 01 define → 01.5 mandate → 02 choose flow → 03 arm tools (1 primary + 1 backup + 1 independent verifier) → 04A diverge → Gate C → 04B converge → 05 error gate → 06 three-layer output`
 
 **What's inside**
 
-- **1561 thinking tools / models / role playbooks** in a 6-layer × 6-use matrix (explain · decompose · generate · choose · prevent-error · warn), incl. 36 missing Munger-100 models and **221 role playbooks across 57 roles in 7 families**.
-- **229 anatomy cards** with 23 fields each (premises, boundaries, failure conditions, costs, verification criteria).
-- **9 decision tiers (V1–V9)**, **1 primary + 1 backup + 1 non-corroborating verifier** (anti-misuse, anti-single-tool bias, anti-self-confirmation), a convergence gate that blocks premature stopping, a tri-state error gate, and a mandatory "stop-proof sentence".
-- **57-role experience map**: roles share the same craft — some biased to conversion, some to retention, some to efficiency or risk control.
+- **1561 entries in a 6-layer × 6-use matrix** (explain · decompose · generate · choose · prevent-error · warn): 1340 general tools / models (incl. 36 Munger-100 models added to complete the set) + **221 role playbooks across 57 roles in 7 families**.
+- **229 anatomy cards** with 23 fields each: premises, boundaries, failure conditions, costs, verification criteria.
+- **9 decision tiers (V1–V9)** and **1 primary + 1 backup + 1 independent verifier** — three different sources, so a backup can't double as the verifier (guards against tool misuse, single-tool bias and self-confirmation).
+- **Gates that stop sloppy shortcuts**: a convergence gate that blocks premature convergence, a tri-state error gate, and a mandatory "stop-proof sentence" if you stop early: *"doing X next would not change Y, because Z"*.
+- **57-role experience map** (7 families): different roles share the same craft — some lean toward conversion, some toward retention, some toward efficiency, some toward risk control.
 - **Zero-dependency lookup CLI** for agents: `stats / search / pool / card / versions / sync`.
 
-**Try it Skill zip**: [`dist/l1mind-skill-v1.3.0.zip`](dist/l1mind-skill-v1.3.0.zip) · **Docs**: [competitive analysis](docs/competitive-analysis.md) · [growth playbook](docs/growth-playbook.md)
+**Docs**: [competitive analysis](docs/competitive-analysis.md) · [growth playbook](docs/growth-playbook.md)
 
 **License**: code [MIT](LICENSE) · content [CC BY-NC-SA 4.0](LICENSE-CONTENT). Personal / non-commercial use is free with attribution; commercial use (corporate training, paid courses, client work, SaaS or product integration) needs a separate commercial license — open an issue.
 
-**Keywords**: mental models, thinking models, decision-making framework, cognitive bias checklist, second brain, AI agent skill, WorkBuddy skill, Claude Code skill, single-file HTML, offline, Chinese, Munger 100 mental models, role playbooks.
+**Keywords**: mental models, thinking models, decision-making framework, cognitive bias checklist, second brain, AI agent skill, WorkBuddy skill, Claude Code skill, single-file HTML, offline, Chinese, Munger 100 mental models, role playbooks, decision journal, problem-solving framework.
