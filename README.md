@@ -24,7 +24,6 @@
 - [岗位经验地图：57 个岗位 × 7 大族](#岗位经验地图)
 - [AI Skill：装进 WorkBuddy / Agent 就能查](#ai-skill装进-workbuddy--agent-就能查)
 - [14 页总控一览](#14-页总控一览)
-- [与同类项目对比](#与同类项目对比)
 - [版本迭代记录](#版本迭代记录)
 - [关键词 · Keywords](#关键词--keywords)
 - [目录结构](#目录结构)
@@ -111,7 +110,7 @@ python scripts/lookup.py stats
 | L6 | 操作层 · 清单与动作 | 现在做什么 | 155 |
 
 - 横轴 6 个用途列：`解释 / 拆解 / 生成 / 选择 / 防错 / 警示`；一件工具可挂多列；跨层兼挂（`x`）266 件。
-- **1561 件** = 通用工具 / 模型 1340 条（含查理·芒格 100 个思维模型中补入的 36 条：效率思维、时光机、九屏幕分析、非共识、耗散结构理论、递弱代偿、局部最优与全局最优、断裂点理论、获得性偏差 等）＋ 岗位经验 221 条。
+- **1561 件** = 通用工具 / 模型 1340 条＋ 岗位经验 221 条。
 - **229 张 23 格解剖卡**：前提、边界、失效条件、语义 / 推论 / 隐含假设 / 价值含义、使用成本、检验标准——与矩阵 层 / 用途列 / 领域 / 兼层 0 差异。
 - 卡库类型统一 8 类规范值：概念隐喻 / 思维模型 / 分析框架 / 方法论 / 决策框架 / 检查清单 / 形式化模型 / 元层·范式（伞形术语）。
 
@@ -176,18 +175,7 @@ python scripts/lookup.py sync                                    # 主文件改�
 
 ![总览页预览](docs/preview-overview.png)
 
-## 与同类项目对比
-
-| 项目 | 形态 | 工具规模 | 选器 / 预算机制 | 流程与闸门 | 岗位经验 | 离线网页 |
-|---|---|---|---|---|---|---|
-| **L1mind（本项目）** | 单文件网页 14 页 + AI Skill | **1561 件**（6 层 × 6 用）+ 229 张 23 格卡 | **1 主 1 备 1 验，非同源、备不是验**；04A 不设上限 | **十步 + 三道闸 + 三态 + 截停举证句** | **57 岗位 / 7 族** | **是（单 HTML）** |
-| [tjboudreaux/cc-thinking-skills](https://github.com/tjboudreaux/cc-thinking-skills) | Claude Code 等 Skill 集合 | 28 个思维模型 skill | 按需挑 1–3 个 | 有反方 / 评估 | 无 | 否 |
-| [Hoodas101/thinking-models](https://github.com/Hoodas101/thinking-models) | Agent Skill + 脚本 | 77 模型 + 偏误速查 | 深度分级 L0–L3、限 1–5 个 | 有协议、决策日志 | 无 | 否 |
-| [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) | 人物思维蒸馏 Skill | 蒸馏任意人物 | 人物视角切换 | 无执行门 | 无 | 否 |
-| [cyperx84/claude-skills-mental-models](https://github.com/cyperx84/claude-skills-mental-models) | Markdown Skill | 21 个有出处模型 | 跨领域挑 2–4 个 | 无 | 无 | 否 |
-| [untools.co](https://untools.co/) | 网页工具集 | 数十个思维工具 | 无 | 无 | 无 | 否 |
-
-> 结论：同类项目多在「让 AI 多套几个模型」；L1mind 的差异是**工具库存 × 互补制衡的选器机制 × 带闸门的执行流程 × 岗位经验 × 单文件离线**五件套。完整竞品调研见 [docs/competitive-analysis.md](docs/competitive-analysis.md)，曝光与关键词打法见 [docs/growth-playbook.md](docs/growth-playbook.md)。
+L1mind 的差异是**工具库存 × 互补制衡的选器机制 × 带闸门的执行流程 × 岗位经验 × 单文件离线**五件套。
 
 ## 版本迭代记录
 
@@ -254,7 +242,7 @@ A 14-page, zero-dependency HTML (`index.html`, ~1.3 MB) plus an agent skill (`l1
 - **57-role experience map**: roles share the same craft — some biased to conversion, some to retention, some to efficiency or risk control.
 - **Zero-dependency lookup CLI** for agents: `stats / search / pool / card / versions / sync`.
 
-**Try it**: <https://gooooddayy.github.io/L1mind/> · **Skill zip**: [`dist/l1mind-skill-v1.3.0.zip`](dist/l1mind-skill-v1.3.0.zip) · **Docs**: [competitive analysis](docs/competitive-analysis.md) · [growth playbook](docs/growth-playbook.md)
+**Try it Skill zip**: [`dist/l1mind-skill-v1.3.0.zip`](dist/l1mind-skill-v1.3.0.zip) · **Docs**: [competitive analysis](docs/competitive-analysis.md) · [growth playbook](docs/growth-playbook.md)
 
 **License**: code [MIT](LICENSE) · content [CC BY-NC-SA 4.0](LICENSE-CONTENT). Personal / non-commercial use is free with attribution; commercial use (corporate training, paid courses, client work, SaaS or product integration) needs a separate commercial license — open an issue.
 
