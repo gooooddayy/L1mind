@@ -7,13 +7,9 @@
 
 [![GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-GitHub%20Pages-1f5fa8)](https://gooooddayy.github.io/L1mind/)
 [![Release](https://img.shields.io/badge/release-v1.3.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
-[![Tools](https://img.shields.io/badge/tools-1561%20%E4%BB%B6-16273d)](#1561-件工具矩阵6-层--6-用)
-[![Cards](https://img.shields.io/badge/cards-229%20%E5%BC%A0-16273d)](#1561-件工具矩阵6-层--6-用)
-[![Roles](https://img.shields.io/badge/roles-57%20%E4%B8%AA%E5%B2%97%E4%BD%8D-16273d)](#岗位经验地图)
-[![Single File](https://img.shields.io/badge/single--file-HTML%20%C2%B7%20offline-1b6b4a)](#快速开始)
 
 **语言**：简体中文（主）· English（[见文末](#english)）  
-**在线打开**：<https://gooooddayy.github.io/L1mind/> ｜ **下载即用**：[`index.html`](index.html)（1.3 MB，双击打开，无需联网） ｜ **AI Skill 下载**：[`dist/l1mind-skill-v1.3.0.zip`](dist/l1mind-skill-v1.3.0.zip)
+**AI Skill 下载即用**：[`dist/l1mind-skill-v1.3.0.zip`](dist/l1mind-skill-v1.3.0.zip)
 
 ---
 
@@ -50,13 +46,7 @@
 
 ## 快速开始
 
-**方式一 · 在线打开（零安装）**  
-<https://gooooddayy.github.io/L1mind/>
-
-**方式二 · 本地单文件（离线、可分享、无外部依赖）**  
-下载 [`index.html`](index.html) → 双击用浏览器打开。14 页全部内嵌在一个文件里，换页、全库检索、导出、打印都能用；规则存在本机浏览器（`localStorage['wb_rules_v1']`）。
-
-**方式三 · 安装 AI Skill（WorkBuddy / 同类 Agent Skills）**
+**安装 AI Skill（WorkBuddy / 同类 Agent Skills）**
 
 ```bash
 # 1) 下载并解压
@@ -67,10 +57,9 @@
 # 3) 重启 WorkBuddy，技能列表出现「L1思考执行体系（l1mind）」
 # 4) 验证（可选）
 python scripts/lookup.py stats
-# → 矩阵条目：1561 ｜ 带 x 跨层：266 ｜ 主领域：132 ｜ 解剖卡：229
 ```
 
-装好后直接问它：「帮我按 L1 的流程分析一下该不该换工作」「用 lookup 查一下和留存有关的工具」。
+装好后直接问它：「帮我按 L1 的流程分析一下该不该换工作」
 
 ## 十步流程：0 → 06
 
