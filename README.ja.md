@@ -2,12 +2,11 @@
 
 [简体中文（主）](README.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md)
 
-**オフラインで動く単一ファイルの Web アプリ＋ AI エージェント Skill。「考える」を 10 ステップの検証可能なプロセスに分解し、1547 件の思考ツールを内蔵しています。**
+**AI エージェント Skill。「考える」を 10 ステップの検証可能なプロセスに分解し、1547 件の思考ツールを内蔵しています。**
 
 > まずティアを決める → 定性 → フロー選択 → ツール配置（主 1・予備 1・検証 1）→ 発散 → 収束ゲート → 実行 → エラーゲート → 3 層出力。  
 > 分析を最大化しツールを使い切ることではなく、**境界のある思考支援**を目指します。
 
-[![GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-GitHub%20Pages-1f5fa8)](https://gooooddayy.github.io/L1mind/)
 [![Release](https://img.shields.io/badge/release-v1.0.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
 
 **AI Skill のダウンロード**：[`dist/l1mind-skill-v1.0.0.zip`](dist/l1mind-skill-v1.0.0.zip)
@@ -230,9 +229,6 @@ L1mind/
 
 **L1mind — an offline, single-file "Thinking-Execution System" + an AI agent skill that turns "thinking it through" into a 10-step, gate-checked process.**
 
-It ships in two forms:
-
-- **`index.html`** — a 14-page, zero-dependency, single-file web app (~1.4 MB, opens straight in a browser, no network needed; rules are stored in your own browser).
 - **`l1mind` skill** — a folder with `SKILL.md`, a zero-dependency lookup CLI (`scripts/lookup.py`) and a snapshot of the web app. Unzip [`dist/l1mind-skill-v1.0.0.zip`](dist/l1mind-skill-v1.0.0.zip) into your agent's skills directory (e.g. `~/.workbuddy/skills/l1mind/`) and restart.
 
 **The 10-step process**
