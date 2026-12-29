@@ -199,7 +199,7 @@ python scripts/lookup.py sync                                    # 主文件改�
 
 ```
 L1mind/
-├─ index.html                              ← 总控网页（14 页内嵌，GitHub Pages 首页，1.3 MB 单文件）
+├─ index.html                              ← 总控网页（14 页内嵌，GitHub Pages 首页，1.4 MB 单文件）
 ├─ skills/
 │  └─ l1mind/                              ← Skill（单一技能）
 │     ├─ SKILL.md                          ← Skill 说明书（口径 + 用法 + 命令）

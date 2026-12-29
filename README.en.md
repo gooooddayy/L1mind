@@ -201,7 +201,7 @@ mental models · thinking models · thinking toolkit · decision-making framewor
 
 ```
 L1mind/
-├─ index.html                              ← control center (14 pages embedded, GitHub Pages home, 1.3 MB single file)
+├─ index.html                              ← control center (14 pages embedded, GitHub Pages home, 1.4 MB single file)
 ├─ skills/
 │  └─ l1mind/                              ← the skill (single)
 │     ├─ SKILL.md                          ← how to operate (rules + usage + commands)

@@ -136,7 +136,7 @@ cd /tmp/l1mind-unzip && python l1mind/scripts/lookup.py route "该不该换工�
 - 产物：`dist/l1mind-skill-v1.4.1.zip`，524,321 B，sha256 `7051a406639b802ee7caf18705f732bc0e30a62207039501a965c54e5e01ffe3`。
 - 顶层只有一个文件夹：`l1mind/`（`SKILL.md`、`LICENSE`、`LICENSE-CONTENT`、`scripts/lookup.py`、`assets/思考执行体系·单文件总控.html`，5 个文件；无 `l1mind-role-growth/`）。
 - 解压到空目录（无 `index.html`、未设 `SZXT_HTML`）实测：`stats`（1547 / 264 / 132 / 244）、`versions`、`route "该不该换工作"`、`card "漏斗诊断"` 全部正常；包内 `assets/思考执行体系·单文件总控.html` 与仓库根 `index.html` MD5 一致（`5acd1937…`）。
-- 旧包 `l1mind-skill-v1.4.0.zip` 已从 `dist/` 移除（v1.4.0 的 Release 附件保留不动；v1.4.1 Release 上传新包）。
+- 旧包 `l1mind-skill-v1.4.0.zip` 已从 `dist/` 移除；旧 Release `v1.4.0` 与 tag `v1.4.0` 也已删除，远端只保留 `v1.4.1` Release（唯一附件 `l1mind-skill-v1.4.1.zip`，524,321 B）。
 
 ## 5. v1.4.1 回归范围（本轮改了什么）
 
@@ -160,3 +160,11 @@ cd /tmp/l1mind-unzip && python l1mind/scripts/lookup.py route "该不该换工�
 4. **多语言只覆盖 README。** `README.en.md` / `.ja.md` / `.ko.md` / `.es.md` 是中文主文件的翻译版；矩阵、卡库、SKILL.md 正文、`route` 规则仍是中文。
 5. **岗位经验 221 条中只有 12 条升为解剖卡。** 其余 209 条仍以矩阵一句话条目（名称 / 层级 / 用途列 / 领域 / 一句话解析）出现，没有 19 段卡文。
 6. **总控网页未逐页点测。** 本轮改了数据区（删 14 条、8 卡正文替换、新增 16 卡）与统计文案；三副本 MD5 一致、12 份内嵌脚本 `node --check` 全通过、数据口径脚本全通过，但未在浏览器里逐页点测 14 个页面。
+
+## 7. 发布后复核（2026-12-29）
+
+- main 分支 HEAD `2e57fe5bc1bdc37117c92f9136bf478e12929754`，整树快照 24 个文件；`skills/l1mind-role-growth/`、`.claude-plugin/`、`dist/l1mind-skill-v1.4.0.zip` 已不在远端（对应 Pages 路径 404）。
+- Release 只有 `v1.4.1`，附件 `l1mind-skill-v1.4.1.zip` 524,321 B，asset digest = 本地 sha256（`sha256:7051a406…ffe3`）。
+- Pages 首页 `https://gooooddayy.github.io/L1mind/` 返回 200，内容与仓库 `index.html` 逐字节一致（MD5 `5acd1937…`）；`/skills/l1mind/SKILL.md` 返回 200。
+- About 描述由仓库主人手动维护，本次只把其中的 `1561` 改成 `1547`，其余措辞、20 个 topics、homepage 未动。
+- **仍需手动**：GitHub 仓库 Settings → Social preview 里上传的仍是旧版图（`og:image` 461,331 B = v1.3.0 版），需用本仓库 `docs/social-preview-1280x640.png`（新版 1547 / 244 / 57 / 14，460,325 B）重新上传；GitHub API 无法修改该设置。

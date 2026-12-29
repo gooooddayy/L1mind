@@ -203,7 +203,7 @@ English: mental models · thinking models · decision-making framework · cognit
 
 ```
 L1mind/
-├─ index.html                              ← centro de control (14 páginas embebidas, inicio de GitHub Pages, 1.3 MB en un archivo)
+├─ index.html                              ← centro de control (14 páginas embebidas, inicio de GitHub Pages, 1.4 MB en un archivo)
 ├─ skills/
 │  └─ l1mind/                              ← el skill (único)
 │     ├─ SKILL.md                          ← reglas + uso + comandos

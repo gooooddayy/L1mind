@@ -18,7 +18,7 @@
 
 | 字段 | 已设置值 | 说明 |
 |---|---|---|
-| Description | 以 GitHub About 栏实际值为准（当前：`L1mind（L1 思考执行体系）— thinking & decision system + AI agent skills : 1561 mental models / thinking tools . 思维模型/决策流程 AI Skill，含思维模型、认知偏差、决策框架、岗位经验。`） | 中英双语；由仓库主人在 GitHub 页面维护，发版后核对是否还在；前 80 字符保留最核心的词（thinking / decision / mental models / AI agent skill） |
+| Description | 以 GitHub About 栏实际值为准（截至 2026-12-29 已覆盖为：`L1mind（L1 思考执行体系）— thinking & decision system + AI agent skills : 1547 mental models / thinking tools . 思维模型/决策流程 AI Skill，含思维模型、认知偏差、决策框架、岗位经验。`） | 中英双语；由仓库主人在 GitHub 页面维护，发版后核对是否还在；前 80 字符保留最核心的词（thinking / decision / mental models / AI agent skill） |
 | Website | `https://gooooddayy.github.io/L1mind/` | 指向 Pages，权重回流 |
 | Topics（20 个上限） | `mental-models` `thinking-models` `thinking-tools` `decision-making` `decision-framework` `cognitive-bias` `problem-solving` `second-brain` `munger-mental-models` `ai-agent` `agent-skills` `claude-skills` `workbuddy` `skill` `prompt-engineering` `knowledge-base` `personal-knowledge-management` `chinese` `offline` `single-file-html` | 混合「大词」（mental-models 2k+ 仓库）+「精准小词」（munger-mental-models、claude-skills、workbuddy），大小词搭配更容易进 Topics 榜单 |
 | Releases | `v1.4.1` 带 `l1mind-skill-v1.4.1.zip` | Release 标题与正文带关键词；zip 直链可被外部引用 |
