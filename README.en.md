@@ -1,6 +1,6 @@
 # L1mind — L1 Thinking & Execution System
 
-**简体中文（主）** · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
+[简体中文（主）](README.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
 **An offline single-file web app + an AI agent skill: it turns "thinking it through" into a 10-step, gate-checked process — and ships with an inventory of 1547 thinking tools.**
 
@@ -8,9 +8,9 @@
 > It is not about maximizing analysis or using every tool — it is **thinking with boundaries**.
 
 [![GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-GitHub%20Pages-1f5fa8)](https://gooooddayy.github.io/L1mind/)
-[![Release](https://img.shields.io/badge/release-v1.4.1-b0432c)](https://github.com/gooooddayy/L1mind/releases)
+[![Release](https://img.shields.io/badge/release-v1.0.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
 
-**Download the AI skill**: [`dist/l1mind-skill-v1.4.1.zip`](dist/l1mind-skill-v1.4.1.zip)
+**Download the AI skill**: [`dist/l1mind-skill-v1.0.0.zip`](dist/l1mind-skill-v1.0.0.zip)
 
 ---
 
@@ -29,7 +29,7 @@
 - [Keywords](#keywords)
 - [Repository layout](#repository-layout)
 - [License](#license)
-- [语言 / Languages](#语言--languages)
+- [English](#english)
 
 ---
 
@@ -50,17 +50,16 @@
 
 ```bash
 # 1) Download and unzip
-#    dist/l1mind-skill-v1.4.1.zip  → yields l1mind/ (a single skill; l1mind/ is the only top-level folder in the zip)
+ #    dist/l1mind-skill-v1.0.0.zip  → yields l1mind/ folder
 # 2) Put it in your skills directory (Windows)
 #    C:\Users\<user>\.workbuddy\skills\l1mind\
 #    Expected inside: SKILL.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (plus LICENSE and LICENSE-CONTENT)
 # 3) Restart WorkBuddy — "L1思考执行体系（l1mind）" appears in the skill list
 # 4) Verify (optional)
 python scripts/lookup.py stats
-python scripts/lookup.py route "该不该换工作"
 ```
 
-Once installed, just ask: 「帮我按 L1 的流程分析一下该不该换工作」 (*"Walk me through whether I should change jobs, using the L1 process"*). The skill also accepts English questions ("Should I quit my job to start a startup?").
+Once installed, just ask: 「帮我按 L1 的流程分析一下该不该换工作」 (*"Walk me through whether I should change jobs, using the L1 process"*).
 
 ## The 10-step process
 
@@ -146,7 +145,6 @@ Once installed, just ask: 「帮我按 L1 的流程分析一下该不该换工�
 The `l1mind` skill = `SKILL.md` (operating rules and usage) + `scripts/lookup.py` (zero-dependency, read-only lookup) + `assets/` (snapshot of the control center; fallback data source).
 
 ```bash
-python scripts/lookup.py route "该不该换工作"                     # one-sentence router: in scope? tier? candidate pool + 1+1+1
 python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 + 6×6 + kind distribution
 python scripts/lookup.py search 漏斗 --d 岗位 --limit 20         # search matrix + cards (★ = has an anatomy card)
 python scripts/lookup.py pool --f 2 --l 4                        # cross-row candidate pool after locking the use column
@@ -157,7 +155,6 @@ python scripts/lookup.py sync                                    # refresh the a
 
 - Data source priority: `--html path` → `SZXT_HTML` env var → `assets/` snapshot (bundled, works on any machine).
 - Filters: `--l layer`, `--f use column`, `--d domain` (e.g. `--d 岗位` lists all role entries), `--limit`.
-- `route` is a **keyword rule, not a semantic model**: it does Chinese colloquial expansion plus an English→Chinese term bridge; it outputs `NONE` for translation, chit-chat or code-writing requests. Its candidates are retrieval hints — always confirm by scanning (`pool`) before arming. See [`docs/validation.md`](docs/validation.md) for the 25-case record and known limits.
 
 ## The 14-page control center
 
@@ -184,12 +181,7 @@ python scripts/lookup.py sync                                    # refresh the a
 
 ## Version history
 
-- **v1.4.1** (2026-12-28) Card library 229 → 244: added 12 role thinking-and-architecture cards (漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE) + 4 general backbone cards (转化漏斗 / 用户生命周期 / RFM 模型 / NPS 净推荐值); corrections and dedupe: removed 14 duplicate or misnamed entries, merged 2 definitions (matrix 1561 → 1547, general 1340 → 1326, cross-layer 266 → 264), removed 1 duplicate card, aligned tool names quoted in 8 cards with the matrix; reverted the role sub-skill and plugin manifests — the repo keeps a single `l1mind` skill; the six-step check, boundaries and rules are unchanged.
-- **v1.4.0** (2026-12-28) Skill 1.4: new `lookup.py route` one-sentence router (in scope / tier / candidate pool / 1 primary + 1 backup + 1 verifier, English questions bridged); all machine-specific paths removed from the skill — it reads only the bundled `assets/` snapshot; repository moved to the standard `skills/l1mind/` layout; added `docs/validation.md` self-check record; multi-language README (Chinese master + EN / JA / KO / ES).
-- **v1.3.0** (2026-12-28) Added page ⑬ system manual (10 sections: intro / principles / features / flow / structure / usage / boundaries / versions / pitfalls / node trade-offs); 14 pages; skill 1.3.0; dual licensing: code MIT + content CC BY-NC-SA 4.0.
-- **v1.2.0** (2026-12-28) Added 36 Munger-100 models that had no counterpart (1304 → 1340); added 221 role-experience entries / 57 roles / 7 families (→ 1561); added pages ⓪ overview and ⑫ role map; card kinds unified to 8; clarified "scan fully / arm" and "a backup is not a verifier".
-- **v1.1.0** (2026-12-27) Removed 21 duplicate aliases; removed the duplicate `MVP 最小可行产品`; L2 `风险转移` → `群体冒险转移`; added tagged segments to 16 cards (296 paragraphs); dynamic layer generation; fixed dangling tool names in the nine tiers; introduced the skill.
-- **v1.0.0** (2026-12-26) Merged 11 pages without loss into the single-file control center (matrix 1326 / cards 230 / rule center).
+- **v1.0.0** (2026-12-29) Official release: 1547 matrix entries (1326 general tools / models + 221 role-experience entries), 244 anatomy cards (incl. 12 role thinking-and-architecture cards + 4 general backbone cards); 14-page control center (⓪–⑬); a single `l1mind` skill (`skill/` with `SKILL.md`, `scripts/lookup.py` and the `assets/` snapshot); multilingual README (Chinese master + EN / JA / KO / ES); dual license: code MIT + content CC BY-NC-SA 4.0.
 
 ## Keywords
 
@@ -202,17 +194,13 @@ mental models · thinking models · thinking toolkit · decision-making framewor
 ```
 L1mind/
 ├─ index.html                              ← control center (14 pages embedded, GitHub Pages home, 1.4 MB single file)
-├─ skills/
-│  └─ l1mind/                              ← the skill (single)
-│     ├─ SKILL.md                          ← how to operate (rules + usage + commands)
-│     ├─ scripts/lookup.py                 ← zero-dependency read-only lookup (route/stats/search/pool/card/versions/sync)
-│     └─ assets/思考执行体系·单文件总控.html   ← snapshot of the control center (same origin as index.html)
+├─ skill/
+│  ├─ SKILL.md                             ← how to operate (rules + usage + commands)
+│  ├─ scripts/lookup.py                    ← zero-dependency read-only lookup (stats/search/pool/card/versions/sync)
+│  └─ assets/思考执行体系·单文件总控.html      ← snapshot of the control center (same origin as index.html)
 ├─ dist/
-│  └─ l1mind-skill-v1.4.1.zip              ← skill package (unzips to a single l1mind/), published on Releases
+│  └─ l1mind-skill-v1.0.0.zip              ← skill package (unzips to l1mind/ folder), published on Releases
 ├─ docs/
-│  ├─ competitive-analysis.md              ← exposure keyword and channel survey (visibility only — no benchmarking, Chinese)
-│  ├─ growth-playbook.md                   ← exposure / SEO / keyword playbook (Chinese)
-│  ├─ validation.md                        ← v1.4.1 self-check record (data consistency / route cases / known limits)
 │  ├─ preview-*.png                        ← page previews
 │  └─ social-preview-1280x640.png          ← social preview
 ├─ LICENSE                                 ← code: MIT
@@ -222,12 +210,13 @@ L1mind/
 └─ 思考执行体系·单文件总控.html              ← identical copy of the control center (same MD5 as index.html)
 ```
 
+
 ## License
 
 | Part | Covered | License |
 |---|---|---|
-| **Code** | `skills/l1mind/scripts/lookup.py`, scripts and styles in `index.html` | [MIT](LICENSE) |
-| **Content** | the 1547-entry matrix data, 244 anatomy cards, 57-role experience, system manual, page copy, `skills/l1mind/SKILL.md`, `docs/` and preview images | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
+| **Code** | `skill/scripts/lookup.py`, scripts and styles in `index.html` | [MIT](LICENSE) |
+| **Content** | the 1547-entry matrix data, 244 anatomy cards, 57-role experience, system manual, page copy, `skill/SKILL.md`, preview images under `docs/` | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
 
 - **Free (non-commercial)**: personal study, research, non-commercial sharing and modification — attribution, indicate changes, share derivatives under the same license.
 - **Commercial license required**: corporate training, paid courses / communities, client services, SaaS or commercial product integration — open an [issue](https://github.com/gooooddayy/L1mind/issues) or reach [@gooooddayy](https://github.com/gooooddayy). The CC license is non-exclusive; the copyright holder may license separately.
@@ -237,14 +226,29 @@ L1mind/
 
 ---
 
-## 语言 / Languages
+## English
 
-| Language | File | Note |
-|---|---|---|
-| **简体中文（主）** | [README.md](README.md) | Chinese master — most complete, updated first |
-| **English** | `README.en.md` | This file |
-| 日本語 | [README.ja.md](README.ja.md) | 日本語版 README |
-| 한국어 | [README.ko.md](README.ko.md) | 한국어 README |
-| Español | [README.es.md](README.es.md) | README en español |
+**L1mind — an offline, single-file "Thinking-Execution System" + an AI agent skill that turns "thinking it through" into a 10-step, gate-checked process.**
 
-> If a translation differs from the Chinese master, the Chinese master wins.
+It ships in two forms:
+
+- **`index.html`** — a 14-page, zero-dependency, single-file web app (~1.4 MB, opens straight in a browser, no network needed; rules are stored in your own browser).
+- **`l1mind` skill** — a folder with `SKILL.md`, a zero-dependency lookup CLI (`scripts/lookup.py`) and a snapshot of the web app. Unzip [`dist/l1mind-skill-v1.0.0.zip`](dist/l1mind-skill-v1.0.0.zip) into your agent's skills directory (e.g. `~/.workbuddy/skills/l1mind/`) and restart.
+
+**The 10-step process**
+
+`0 tier → 01 define → 01.5 mandate → 02 choose flow → 03 arm tools (1 primary + 1 backup + 1 independent verifier) → 04A diverge → Gate C → 04B converge → 05 error gate → 06 three-layer output`
+
+**What's inside**
+
+- **1547 entries in a 6-layer × 6-use matrix** (explain · decompose · generate · choose · prevent-error · warn): 1326 general tools / models (incl. 35 Munger-100 models added to complete the set) + **221 role playbooks across 57 roles in 7 families**.
+- **244 anatomy cards** (incl. 12 role thinking-and-architecture cards + 4 general backbone cards) with 23 fields each: premises, boundaries, failure conditions, costs, verification criteria.
+- **9 decision tiers (V1–V9)** and **1 primary + 1 backup + 1 independent verifier** — three different sources, so a backup can't double as the verifier (guards against tool misuse, single-tool bias and self-confirmation).
+- **Gates that stop sloppy shortcuts**: a convergence gate that blocks premature convergence, a tri-state error gate, and a mandatory "stop-proof sentence" if you stop early: *"doing X next would not change Y, because Z"*.
+- **57-role experience map** (7 families): different roles share the same craft — some lean toward conversion, some toward retention, some toward efficiency, some toward risk control.
+- **Zero-dependency lookup CLI** for agents: `stats / search / pool / card / versions / sync`.
+
+
+**License**: code [MIT](LICENSE) · content [CC BY-NC-SA 4.0](LICENSE-CONTENT). Personal / non-commercial use is free with attribution; commercial use (corporate training, paid courses, client work, SaaS or product integration) needs a separate commercial license — open an issue.
+
+**Keywords**: mental models, thinking models, decision-making framework, cognitive bias checklist, second brain, AI agent skill, WorkBuddy skill, Claude Code skill, single-file HTML, offline, Chinese, Munger 100 mental models, role playbooks, decision journal, problem-solving framework.

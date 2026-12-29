@@ -2,15 +2,15 @@
 name: l1mind
 display_name: L1思考执行体系
 display_name_en: L1mind
-description_zh: L1 思考执行体系（单文件总控）的操作入口：把「该不该 / 要不要 / 选哪个 / A 还是 B / 值不值 / 为什么总… / 怎么避免出错 / 有没有漏 / 下一步先做什么 / 帮我复盘 / 帮我想全 / 帮我评估这个方案」这类决策与执行问题，按九档定档 → 六段链路 → 1547 件思考工具矩阵（1 主 1 备 1 验）走完；含 244 张解剖卡、57 个岗位的岗位经验地图、系统手册（原理 / 边界 / 版本 / 踩坑）。不用于事实查询、翻译润色、纯代码实现。
-description: 'Operating manual for the personal "Thinking-Execution System" (思考执行体系·单文件总控.html). Use when someone asks a decision or execution question in plain words — 该不该 / 要不要 / 选哪个 / A 还是 B / 值不值 / 为什么总… / 怎么避免出错 / 有没有漏 / 下一步先做什么 / 帮我复盘 / 帮我想全 / 帮我评估这个方案 — or names the method: 定档, 配工具, 防错, 复盘, 决策, 选工具, 工具矩阵, 解剖卡, 岗位经验; English: should I, which one, what am I missing, pre-mortem, decision review, mental model lookup. Provides the nine-tier calibration, six-stage chain, tri-state error gate, stop-proof sentence, and a zero-dependency lookup CLI (route / stats / search / pool / card / versions) over the 1547-entry matrix / 244 anatomy cards; ships a one-page overview, a 57-role experience map and a full manual. Not for: factual lookup, translation or copy-editing, pure code implementation, chit-chat.'
+description_zh: L1 思考执行体系（单文件总控）的操作入口：九档定档、六段链路、1547 件思考工具矩阵与 244 张解剖卡的现场查询与落单；含一页看全链路的总览页、57 个岗位的岗位经验地图与系统手册（原理 / 边界 / 版本 / 踩坑）。
+description: Operating manual for the personal "Thinking-Execution System" (思考执行体系·单文件总控.html). Use when a request involves deciding, planning, diagnosing, choosing tools or frameworks, 定档, 配工具, 防错, 复盘, 决策, 选工具, 工具矩阵, 解剖卡, 岗位经验. Provides the nine-tier calibration, six-stage chain, tri-state error gate, stop-proof sentence, and a zero-dependency lookup CLI over the 1547-entry matrix / 244 anatomy cards; ships a one-page overview, a 57-role experience map, and a full manual (intro / principles / process / boundaries / changelog / pitfalls / design rationale).
 agent_created: true
-version: 1.4.1
+version: 1.0.0
 ---
 
 # L1 思考执行体系 · 操作入口
 
-一套**先定档、再定性与选流程、最后才点工具**的决策与执行协议。工具查询走 `scripts/lookup.py`（零依赖，只读）。总控文件是随包快照 `assets/思考执行体系·单文件总控.html`（与仓库根 `index.html` 同源；14 页内嵌：11 页原链 ＋ ⓪ 总览 `overview` ＋ ⑫ 岗位经验地图 `rolemap` ＋ ⑬ 系统手册 `manual`：介绍·原理·功能·流程·结构·用法·边界提醒·版本迭代·踩坑·各节点取舍）。
+一套**先定档、再定性与选流程、最后才点工具**的决策与执行协议。工具查询走 `scripts/lookup.py`（零依赖，只读）。总控文件：`assets/思考执行体系·单文件总控.html`（随包快照，与仓库根 `index.html` 同源；14 页内嵌：11 页原链 ＋ ⓪ 总览 `overview` ＋ ⑫ 岗位经验地图 `rolemap` ＋ ⑬ 系统手册 `manual`：介绍·原理·功能·流程·结构·用法·边界提醒·版本迭代·踩坑·各节点取舍）。
 
 ## 三条铁律
 
@@ -75,13 +75,9 @@ version: 1.4.1
 
 ## 查工具：`scripts/lookup.py`
 
-数据源优先级：`--html` 参数 → 环境变量 `SZXT_HTML` → `assets/` 快照（随包自带，不依赖本机任何路径）。Windows 下 Python 直接跑，无需安装任何包。
+数据源优先级：`--html` 参数 → 环境变量 `SZXT_HTML` → 随包 `assets/` 快照。Windows 下 Python 直接跑，无需安装任何包。
 
 ```bash
-# 一句话路由（不知道用哪个方法 / 哪一档时先跑它）：判是否该走链路（不适用输出 NONE）→ 建议 V1–V9 → 候选池 → 1 主 1 备 1 验建议
-python scripts/lookup.py route "该不该换工作"
-python scripts/lookup.py route "我们的 SaaS 要不要从 99 涨到 199"
-
 # 总览：1547 条目 / 264 带跨层 / 132 主领域 / 244 张卡，及 6 层×6 列分布、kind 分布（仅 8 个规范值）
 python scripts/lookup.py stats
 
@@ -112,8 +108,8 @@ python scripts/lookup.py sync
 
 - 矩阵 **1547** 条（主层 L1 123 / L2 323 / L3 320 / L4 316 / L5 311 / L6 154），带 `x` 跨层 264 条；卡库 244 张，全部条目都在矩阵内。
   - 其中通用工具/模型 1326 条（含芒格 100 中补入的 35 条：效率思维、时光机、九屏幕分析、非共识、耗散结构理论、递弱代偿、局部最优与全局最优、断裂点理论等）＋ **岗位经验条目 221 条**（领域 `岗位·` 开头：增长运营 54 / 销售服务 31 / 产品研发 27 / 交付制造 24 / 职能风控 33 / 研究决策 23 / 行业专精 29，对应 57 个岗位、7 大岗族）。
-  - 岗位经验不是岗位专用话术：它提炼的是思维与架构（链路位置、关键变量、取舍顺序、指标口径），任何角色遇到同类判断都能用。其中 12 条已升为 23 格解剖卡（漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE），另配 4 张通用骨干卡（转化漏斗 / 用户生命周期 / RFM 模型 / NPS 净推荐值）；其余 209 条仍以矩阵一句话条目出现。
-  - 岗位经验地图：`⓪ 总览` 与 `⑫ 岗位经验地图` 是速查页，不进主线；岗位经验按「链路位置 + 偏转化/偏留存/偏效率/偏风控」组织，同一能力在不同岗位叫法不同（转化漏斗＝销售漏斗＝招聘漏斗）。
+  - 其中 12 条岗位经验已升为 23 格解剖卡（漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE），另配 4 张通用骨干卡（转化漏斗 / 用户生命周期 / RFM 模型 / NPS 净推荐值）；其余 209 条仍为矩阵一句话条目。
+  - 岗位经验地图：`⓪ 总览` 与 `⑫ 岗位经验地图` 是速查页，不进主线；岗位经验按「链路位置 + 偏转化/偏留存/偏效率/偏风控」组织，同一打法在不同岗位叫法不同（转化漏斗＝销售漏斗＝招聘漏斗）。
 - 矩阵与卡库的 `l` / `f` / `x` / `d` 必须一致；卡文 19 段带标签前缀（`标签:内容`），缺前缀时前端会显示「待补」。
 - **类型口径统一为 8 类**：概念隐喻 / 思维模型 / 分析框架 / 方法论 / 决策框架 / 检查清单 / 形式化模型 / 元层·范式（伞形术语）。`kind` 与副类 `kind2` 都只能取这 8 个值（`kind2 == kind` 时 `kindFull` 只显一个）；不再有「判断层·心智模型」「流程/方法」「风险框架」等别名。
 - 工具名以矩阵 `n` 为准（如 `MVP 最小化可执行`、`群体冒险转移`、`红队反驳`、`逻辑树与议题树`）；九档 tools 里引用的是完整名。芒格单里的 `递落代偿` 按正确写法入库为 `递弱代偿`。
@@ -123,16 +119,7 @@ python scripts/lookup.py sync
 改总控文件（仓库根 `index.html`，同步到 `assets/思考执行体系·单文件总控.html`）后：跑一遍 `lookup.py stats` 与 `lookup.py sync`，并校验嵌入脚本语法。文件是 CRLF，读写用 `newline=""` 或二进制，勿改写换行。
 - 改矩阵条目数 → 全站数字同步（外壳按钮 / LOOP hint / 页内文字 / `data-title` / `roles` 文案）；改卡库 `kind` 或 `kind2` → 只能取上面 8 个规范值，并重算 `kindFull`。
 - 新增 docsrc 页 → 外层 `LOOP` 与 `document.querySelectorAll('[data-go]')` 按钮同步加项，页面内互链用完整 `.html` 文件名（外壳 `fit()` 会自动映射成 `#id`）。
-- 本 skill 的 `assets/` 快照必须与主文件同版本（`sync` 后可用 `--html assets/思考执行体系·单文件总控.html stats` 复核：1547 / 244）。
-
-## 它做不到什么（诚实边界）
-
-- **不保证结论正确**：九档、链路与闸门约束的是过程（有没有漏、有没有反方、有没有改判条件），不是替你把事实查对。
-- **工具名与卡文是知识压缩，不是实证**：1547 条里不少是经验模型，没有经过对照实验；引用前先看卡里的「前提条件 / 失效条件 / 局限」。
-- **不替代专业意见**：投资、法律、医疗、心理、税务问题只提供思考框架，结论请交给持证专业人士。
-- **不接纯执行 / 纯查询类请求**：翻译润色、写代码、查天气、改错别字请直接做，不要硬套链路（`route` 会输出 `NONE`）。
-- **`route` 是关键词规则**：不调用模型、不联网，只做中文口语扩词与英文 → 中文词桥；候选与三件只是检索建议（可能不贴题），命不中时直接用 `search` / `pool`，不要把它当语义理解。
-- **会专门给你添堵**：只想找认同、不想被指出反方与残余风险的人，不适合用这套东西。
+- 本 skill 的 `assets/` 快照必须与主文件同版本（`sync` 后可用 `--html assets\… stats` 复核：1547 / 244）。
 
 ## 授权
 

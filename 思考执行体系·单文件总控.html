@@ -4241,7 +4241,6 @@ body{margin:0;background:#f6f7f9;color:#1c2430;font-family:"PingFang SC","Micros
 </ol>
 <h3>怎么用 skill（WorkBuddy）</h3>
 <ul>
-<li><code>python scripts/lookup.py route "该不该换工作"</code>：一句话路由——先判是否该走链路（不适用输出 <code>NONE</code>）→ 建议档位 V1–V9 → 候选池 → 1 主 1 备 1 验建议。</li>
 <li><code>python scripts/lookup.py stats</code>：1547 / 264 / 主领域 / 244，6×6 与 kind 分布。</li>
 <li><code>python scripts/lookup.py search 漏斗 --d 岗位 --limit 20</code>；<code>search 留存 --l 4 --f 4</code>。</li>
 <li><code>python scripts/lookup.py pool --f 2 --l 4</code>：锁定用途列后的跨行候选池。</li>
@@ -4284,12 +4283,7 @@ body{margin:0;background:#f6f7f9;color:#1c2430;font-family:"PingFang SC","Micros
 </div>
 <div class="ms" id="m8"><h2><em>08</em>版本迭代记录</h2>
 <div class="tl">
-<div class="it"><span class="ver">v1.0 · 单文件总控初版</span><span class="date">2026-12-26</span><p>11 页无损合并为一个 HTML：六段主线、0 段定档、委托确认、矩阵 1326 件、卡库 230 张、规则中心；同源 iframe + 分组导航 + 主线闭环条 + 全库检索 + 导出当前页。</p></div>
-<div class="it"><span class="ver">v1.1 · 清重与校正</span><span class="date">2026-12-27</span><p>清 21 条同物异名重复（1326→1305）；x 脏值清零；删重复的 <code>MVP 最小可行产品</code> 留 <code>MVP 最小化可执行</code>（1305→1304、230→229）；L2 <code>风险转移</code>→<code>群体冒险转移</code>；16 张卡 296 段补「标签:」前缀；卡 layer 改为由 layerOf 动态生成；九档 tools 三处悬空名修正；建立 skill 1.0。</p></div>
-<div class="it"><span class="ver">v1.2 · 补全与两新页</span><span class="date">2026-12-28</span><p>芒格 100 中补入 36 条（1304→1340）；新增岗位经验 221 条 / 57 岗位 / 7 大族（→1561）；新增 ⓪ 一页看全链路、⑫ 岗位经验地图；卡库 kind/kind2 统一 8 类规范值；岗位条目用途列校准 59 条；补「先扫全 · 再落单」「备不是验」口径；skill 1.1、1.2。</p></div>
-<div class="it"><span class="ver">v1.3 · 手册与收口</span><span class="date">2026-12-28</span><p>新增 ⑬ 系统手册（本页）；全站由 14 页同步为 14 页；skill 升至 1.3 并把查询口径、版本记录对齐到本版；临时脚本与本轮过程文件清理，只保留总控 HTML 与 skill。</p></div>
-<div class="it"><span class="ver">v1.4 · Skill 入口与多语言</span><span class="date">2026-12-28</span><p>skill 升至 1.4：新增 <code>lookup.py route</code> 一句话路由（是否走链路 / 建议档位 / 候选池 / 1 主 1 备 1 验）；skill 内本机绝对路径全部移除、只读随包 <code>assets/</code> 快照；仓库改为 <code>skills/l1mind/</code> 标准布局；新增 <code>docs/validation.md</code> 自检记录；README 多语言（中文主 + EN / JA / KO / ES）。</p></div>
-<div class="it"><span class="ver">v1.4.1 · 卡库补位与纠错</span><span class="date">2026-12-28</span><p>卡库 229→244：补写 12 张岗位思维与架构卡（漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE）＋ 4 张通用骨干卡（转化漏斗 / 用户生命周期 / RFM / NPS）；纠错去重：删 14 条同物异名 / 误命名条目、合并 2 条口径（矩阵 1561→1547，通用 1340→1326，带兼层 266→264），删 1 张重复卡；回退岗位子技能与插件清单，仓库只保留一个 <code>l1mind</code> skill；六步过检、边界与规则不动。</p></div>
+<div class="it"><span class="ver">v1.0.0 · 正式版</span><span class="date">2026-12-29</span><p>14 页单文件总控＋单一 <code>l1mind</code> skill：矩阵 1547 条（通用工具 / 模型 1326 条＋岗位经验 221 条）、卡库 244 张（含 12 张岗位思维与架构卡＋4 张通用骨干卡）、8 类 kind；双协议授权（代码 MIT＋内容 CC BY-NC-SA 4.0）；多语言 README（中文主＋EN / JA / KO / ES）。</p></div>
 </div>
 <p class="sub" style="margin-left:0">维护口径：矩阵与卡库是数据段（<code>const DATA = [...]</code>），改数只改数据；页是内嵌 docsrc（<code>text/plain</code> 脚本块），新增页要同步 外壳 LOOP / 按钮 / 架构速查 / 页数文案；规则默认值在 ⑪，但用户本机已存 <code>wb_rules_v1</code> 时以本机为准。</p>
 </div>
@@ -4327,7 +4321,7 @@ body{margin:0;background:#f6f7f9;color:#1c2430;font-family:"PingFang SC","Micros
 <tr><td><b>形态</b></td><td>单文件 HTML（14 页内嵌）+ 一个 skill</td><td>一个文件走天下、离线可开；skill 让 AI 也能查同一份库存</td><td>文件 ~1.3MB；内嵌页不能各自独立引用外部脚本</td></tr>
 <tr><td><b>默认首屏</b></td><td>打开落在 ⓪ 总览而非 ② 定性</td><td>先看清全链路与档位、门，再进主线</td><td>想直接开干要多点一次</td></tr>
 </tbody></table></div>
-<div class="callout"><b>已补（v1.4.1）</b>：12 张岗位思维与架构卡（漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE）＋ 4 张通用骨干卡（转化漏斗 / 用户生命周期 / RFM / NPS）已写入卡库，卡库 244 张。边界 4 组保持不动。</div>
+<div class="callout"><b>已补（v1.0.0）</b>：12 张岗位思维与架构卡（漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE）＋ 4 张通用骨干卡（转化漏斗 / 用户生命周期 / RFM / NPS）已写入卡库，卡库 244 张。边界 4 组保持不动。</div>
 </div><p class="note">本页是说明页，不改任何规则与数据；要以规则为准请看 ⑪ 规则配置中心，要看全链路请看 ⓪ 总览。</p></div>
 </body>
 </html>

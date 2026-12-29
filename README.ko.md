@@ -8,9 +8,9 @@
 > 분석을 최대한 하고 도구를 다 쓰는 것이 아니라, **경계가 있는 사고 보조**를 지향합니다.
 
 [![GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-GitHub%20Pages-1f5fa8)](https://gooooddayy.github.io/L1mind/)
-[![Release](https://img.shields.io/badge/release-v1.4.1-b0432c)](https://github.com/gooooddayy/L1mind/releases)
+[![Release](https://img.shields.io/badge/release-v1.0.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
 
-**AI Skill 다운로드**: [`dist/l1mind-skill-v1.4.1.zip`](dist/l1mind-skill-v1.4.1.zip)
+**AI Skill 다운로드**: [`dist/l1mind-skill-v1.0.0.zip`](dist/l1mind-skill-v1.0.0.zip)
 
 ---
 
@@ -29,7 +29,7 @@
 - [키워드](#키워드)
 - [저장소 구조](#저장소-구조)
 - [라이선스](#라이선스)
-- [언어](#언어)
+- [English](#english)
 
 ---
 
@@ -50,17 +50,16 @@
 
 ```bash
 # 1) 다운로드 후 압축 해제
-#    dist/l1mind-skill-v1.4.1.zip  → l1mind/가 풀립니다(단일 스킬, zip 최상위 폴더는 l1mind/ 하나)
+ #    dist/l1mind-skill-v1.0.0.zip  → l1mind/ 폴더가 풀립니다
 # 2) 스킬 디렉터리에 배치(Windows)
 #    C:\Users\<사용자명>\.workbuddy\skills\l1mind\
 #    구성: SKILL.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (LICENSE·LICENSE-CONTENT 포함)
 # 3) WorkBuddy 재시작 → 스킬 목록에 "L1思考执行体系（l1mind）" 표시
 # 4) 검증(선택)
 python scripts/lookup.py stats
-python scripts/lookup.py route "该不该换工作"
 ```
 
-설치 후에는 「帮我按 L1 的流程分析一下该不该换工作」(L1 프로세스로 이직해야 할지 분석해 줘)처럼 물으면 됩니다. 영어 질문("Should I quit my job to start a startup?")도 받습니다.
+설치 후에는 「帮我按 L1 的流程分析一下该不该换工作」(L1 프로세스로 이직해야 할지 분석해 줘)처럼 물으면 됩니다.
 
 ## 10단계 프로세스
 
@@ -146,7 +145,6 @@ python scripts/lookup.py route "该不该换工作"
 `l1mind` Skill = `SKILL.md`(규칙과 사용법) + `scripts/lookup.py`(의존성 제로 읽기 전용 조회) + `assets/`(컨트롤 센터 스냅샷, 폴백 데이터 소스).
 
 ```bash
-python scripts/lookup.py route "该不该换工作"                     # 한 문장 라우터: 대상 여부 / 티어 / 후보 풀 / 주·예비·검증
 python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 + 6×6 + kind 분포
 python scripts/lookup.py search 漏斗 --d 岗位 --limit 20         # 매트릭스 + 카드 검색(★ = 해부 카드 있음)
 python scripts/lookup.py pool --f 2 --l 4                        # 주 용도 열 고정 후 층 횡단 후보 풀
@@ -157,7 +155,6 @@ python scripts/lookup.py sync                                    # 마스터 수
 
 - 데이터 소스 우선순위: `--html 경로` → 환경 변수 `SZXT_HTML` → `assets/` 스냅샷(동봉, 다른 PC에서도 동작).
 - 필터: `--l 층`, `--f 용도 열`, `--d 영역`(예: `--d 岗位`로 직무 항목 전체), `--limit`.
-- `route`는 **키워드 규칙이며 의미 이해가 아닙니다**. 중국어 구어 확장과 영→중 어휘 브리지를 수행하고, 번역·잡담·코딩 요청에는 `NONE`을 출력합니다. 후보는 검색 힌트일 뿐이므로 배치 전에 반드시 `pool`로 전체를 훑어 확인하세요. 25개 테스트 기록과 알려진 한계는 [`docs/validation.md`](docs/validation.md)에 있습니다.
 
 ## 14페이지 컨트롤 센터
 
@@ -184,35 +181,26 @@ python scripts/lookup.py sync                                    # 마스터 수
 
 ## 버전 기록
 
-- **v1.4.1**(2026-12-28) 카드 라이브러리 229→244: 직무 사고·구조 카드 12장(퍼널 진단 / 라이프사이클 마케팅 / 사용자 세분화 운영 / 잔존 곡선 / 손익분기 ROI / SPIN 영업법 / 고객 건강 점수 / 요구 우선순위 정렬 / S&OP 판매·운영 계획 / 실사 / 동적 가격 / 단일 매장 모델 UE) + 범용 골격 카드 4장(전환 퍼널 / 사용자 라이프사이클 / RFM 모델 / NPS 순추천지수) 추가. 오류 수정과 중복 정리: 동일 대상 이명·오명 14건 삭제, 정의 2건 통합(매트릭스 1561→1547, 범용 1340→1326, 겸층 266→264), 중복 카드 1장 삭제, 카드 8장의 참조명을 매트릭스에 맞춤. 직무 서브 스킬과 플러그인 매니페스트를 철회하고 저장소에는 단일 `l1mind` 스킬만 유지. 육단계 점검·경계·규칙은 변경 없음.
-- **v1.4.0**(2026-12-28) Skill 1.4: `lookup.py route` 한 문장 라우터 추가(대상 판정 / 티어 / 후보 풀 / 주 1·예비 1·검증 1, 영어 질문은 어휘 브리지로 대응). Skill에서 로컬 절대 경로를 전부 제거하고 동봉 `assets/` 스냅샷만 사용. 저장소를 `skills/l1mind/` 표준 구조로 이동. `docs/validation.md` 자체 점검 기록 추가. README 다국어(중국어 마스터 + EN / JA / KO / ES).
-- **v1.3.0**(2026-12-28) ⑬ 시스템 매뉴얼 추가(10개 절: 소개 / 원리 / 기능 / 흐름 / 구조 / 사용법 / 경계 / 버전 / 함정 / 노드 선택). 전체 14페이지. Skill 1.3.0. 이중 라이선스: 코드 MIT + 콘텐츠 CC BY-NC-SA 4.0.
-- **v1.2.0**(2026-12-28) 멍거 100 중 체계에 없던 36개 보충(1304→1340). 직무 경험 221개 / 57직무 / 7가족 추가(→1561). ⓪ 개요와 ⑫ 직무 지도 추가. 카드 kind를 8종으로 통일. "전체 훑기 / 배치", "예비는 검증이 아니다" 문구 보강.
-- **v1.1.0**(2026-12-27) 동물이명 중복 21개 정리. 중복 `MVP 最小可行产品` 삭제. L2 `风险转移`→`群体冒险转移`. 카드 16장에 296개 단락 태그 보충. 층 동적 생성화. 9개 티어의 공중에 뜬 도구 이름 수정. Skill 신설.
-- **v1.0.0**(2026-12-26) 11페이지를 무손실로 단일 파일 컨트롤 센터에 통합(매트릭스 1326 / 카드 230 / 규칙 센터).
+- **v1.0.0**(2026-12-29) 정식 버전: 매트릭스 1547개(범용 도구·모델 1326개 + 직무 경험 221개), 카드 라이브러리 244장(직무 사고·구조 카드 12장 + 범용 골격 카드 4장 포함), 컨트롤 센터 14페이지(⓪–⑬), 단일 `l1mind` Skill(`skill/`: `SKILL.md`·`scripts/lookup.py`·`assets/` 스냅샷), 다국어 README(중국어 마스터 + EN / JA / KO / ES), 이중 라이선스(코드 MIT + 콘텐츠 CC BY-NC-SA 4.0).
 
 ## 키워드
 
 멘탈 모델 · 사고 모델 · 사고 도구 · 의사결정 프레임워크 · 의사결정 프로세스 · 인지 편향 · 찰리 멍거 100개 멘탈 모델 · 다원적 사고 모델 · 문제 분석 · 회고 · 오류 방지 · 체크리스트 · 직무 경험 · 전환 퍼널 · 사용자 라이프사이클 · 리텐션 곡선 · 단일 파일 · 오프라인 웹 · 네트워크 불필요 · 지식 베이스 · 세컨드 브레인 · AI Skill · WorkBuddy Skill · Claude Code Skill · Agent Skill
 
-English: mental models · thinking models · decision-making framework · cognitive bias checklist · second brain · AI agent skill · single-file HTML · offline · Munger 100 mental models · role thinking frameworks · operations funnel · retention curve · anatomy cards
+mental models · thinking models · thinking toolkit · decision-making framework · decision journal · cognitive bias checklist · problem-solving framework · second brain · personal knowledge base · AI agent skill · WorkBuddy skill · Claude Code skill · single-file HTML · offline · no dependencies · Chinese · Munger 100 mental models · role playbooks · operations funnel · retention curve · anatomy cards
 
 ## 저장소 구조
 
 ```
 L1mind/
 ├─ index.html                              ← 컨트롤 센터(14페이지 내장, GitHub Pages 홈, 1.4 MB 단일 파일)
-├─ skills/
-│  └─ l1mind/                              ← 스킬(단일)
-│     ├─ SKILL.md                          ← 규칙 + 사용법 + 명령
-│     ├─ scripts/lookup.py                 ← 의존성 제로 읽기 전용 조회(route/stats/search/pool/card/versions/sync)
-│     └─ assets/思考执行体系·单文件总控.html   ← 컨트롤 센터 스냅샷(index.html과 동일 소스)
+├─ skill/
+│  ├─ SKILL.md                             ← 규칙 + 사용법 + 명령
+│  ├─ scripts/lookup.py                    ← 의존성 제로 읽기 전용 조회(stats/search/pool/card/versions/sync)
+│  └─ assets/思考执行体系·单文件总控.html      ← 컨트롤 센터 스냅샷(index.html과 동일 소스)
 ├─ dist/
-│  └─ l1mind-skill-v1.4.1.zip              ← Skill 패키지(압축 해제 시 l1mind/ 하나), Releases에 게시
+│  └─ l1mind-skill-v1.0.0.zip              ← Skill 패키지(압축 해제 시 l1mind/ 폴더), Releases에 게시
 ├─ docs/
-│  ├─ competitive-analysis.md              ← 노출 키워드와 채널 조사(노출 최적화 전용, 비교 아님, 중국어)
-│  ├─ growth-playbook.md                   ← 노출 / SEO / 키워드 작전표(중국어)
-│  ├─ validation.md                        ← v1.4.1 자체 점검 기록(데이터 일관성 / route 케이스 / 알려진 한계)
 │  ├─ preview-*.png                        ← 페이지 미리보기
 │  └─ social-preview-1280x640.png          ← 소셜 미리보기
 ├─ LICENSE                                 ← 코드: MIT
@@ -222,12 +210,13 @@ L1mind/
 └─ 思考执行体系·单文件总控.html              ← index.html과 동일 MD5 복사본
 ```
 
+
 ## 라이선스
 
 | 대상 | 범위 | 라이선스 |
 |---|---|---|
-| **코드** | `skills/l1mind/scripts/lookup.py`, `index.html`의 스크립트와 스타일 | [MIT](LICENSE) |
-| **콘텐츠** | 매트릭스 1547개 데이터, 244장 해부 카드, 57개 직무 경험, 시스템 매뉴얼, 페이지 문구, `skills/l1mind/SKILL.md`, `docs/` 문서와 미리보기 이미지 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
+| **코드** | `skill/scripts/lookup.py`, `index.html`의 스크립트와 스타일 | [MIT](LICENSE) |
+| **콘텐츠** | 매트릭스 1547개 데이터, 244장 해부 카드, 57개 직무 경험, 시스템 매뉴얼, 페이지 문구, `skill/SKILL.md`, `docs/` 미리보기 이미지 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
 
 - **무료(비상업)**: 개인 학습, 연구, 비상업적 공유와 수정 — 출처 표시, 변경 여부 명시, 파생물은 같은 라이선스로 공유.
 - **상업 라이선스 필요**: 사내 교육, 유료 강의 / 커뮤니티, 대외 서비스, SaaS 또는 상업 제품 통합 — [Issues](https://github.com/gooooddayy/L1mind/issues)에 남기거나 [@gooooddayy](https://github.com/gooooddayy)로 연락. CC 라이선스는 비독점이며 저작권자는 별도 허락할 수 있습니다.
@@ -237,14 +226,29 @@ L1mind/
 
 ---
 
-## 언어
+## English
 
-| 언어 | 파일 | 비고 |
-|---|---|---|
-| **중국어 간체(주)** | [README.md](README.md) | 마스터. 가장 완전하며 먼저 갱신 |
-| English | [README.en.md](README.en.md) | Full English README |
-| 日本語 | [README.ja.md](README.ja.md) | 日本語版 README |
-| **한국어** | `README.ko.md` | 이 파일 |
-| Español | [README.es.md](README.es.md) | README en español |
+**L1mind — an offline, single-file "Thinking-Execution System" + an AI agent skill that turns "thinking it through" into a 10-step, gate-checked process.**
 
-> 번역이 중국어 마스터와 다르면 중국어 마스터를 기준으로 합니다.
+It ships in two forms:
+
+- **`index.html`** — a 14-page, zero-dependency, single-file web app (~1.4 MB, opens straight in a browser, no network needed; rules are stored in your own browser).
+- **`l1mind` skill** — a folder with `SKILL.md`, a zero-dependency lookup CLI (`scripts/lookup.py`) and a snapshot of the web app. Unzip [`dist/l1mind-skill-v1.0.0.zip`](dist/l1mind-skill-v1.0.0.zip) into your agent's skills directory (e.g. `~/.workbuddy/skills/l1mind/`) and restart.
+
+**The 10-step process**
+
+`0 tier → 01 define → 01.5 mandate → 02 choose flow → 03 arm tools (1 primary + 1 backup + 1 independent verifier) → 04A diverge → Gate C → 04B converge → 05 error gate → 06 three-layer output`
+
+**What's inside**
+
+- **1547 entries in a 6-layer × 6-use matrix** (explain · decompose · generate · choose · prevent-error · warn): 1326 general tools / models (incl. 35 Munger-100 models added to complete the set) + **221 role playbooks across 57 roles in 7 families**.
+- **244 anatomy cards** (incl. 12 role thinking-and-architecture cards + 4 general backbone cards) with 23 fields each: premises, boundaries, failure conditions, costs, verification criteria.
+- **9 decision tiers (V1–V9)** and **1 primary + 1 backup + 1 independent verifier** — three different sources, so a backup can't double as the verifier (guards against tool misuse, single-tool bias and self-confirmation).
+- **Gates that stop sloppy shortcuts**: a convergence gate that blocks premature convergence, a tri-state error gate, and a mandatory "stop-proof sentence" if you stop early: *"doing X next would not change Y, because Z"*.
+- **57-role experience map** (7 families): different roles share the same craft — some lean toward conversion, some toward retention, some toward efficiency, some toward risk control.
+- **Zero-dependency lookup CLI** for agents: `stats / search / pool / card / versions / sync`.
+
+
+**License**: code [MIT](LICENSE) · content [CC BY-NC-SA 4.0](LICENSE-CONTENT). Personal / non-commercial use is free with attribution; commercial use (corporate training, paid courses, client work, SaaS or product integration) needs a separate commercial license — open an issue.
+
+**Keywords**: mental models, thinking models, decision-making framework, cognitive bias checklist, second brain, AI agent skill, WorkBuddy skill, Claude Code skill, single-file HTML, offline, Chinese, Munger 100 mental models, role playbooks, decision journal, problem-solving framework.

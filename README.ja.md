@@ -8,9 +8,9 @@
 > 分析を最大化しツールを使い切ることではなく、**境界のある思考支援**を目指します。
 
 [![GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-GitHub%20Pages-1f5fa8)](https://gooooddayy.github.io/L1mind/)
-[![Release](https://img.shields.io/badge/release-v1.4.1-b0432c)](https://github.com/gooooddayy/L1mind/releases)
+[![Release](https://img.shields.io/badge/release-v1.0.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
 
-**AI Skill のダウンロード**：[`dist/l1mind-skill-v1.4.1.zip`](dist/l1mind-skill-v1.4.1.zip)
+**AI Skill のダウンロード**：[`dist/l1mind-skill-v1.0.0.zip`](dist/l1mind-skill-v1.0.0.zip)
 
 ---
 
@@ -29,7 +29,7 @@
 - [キーワード](#キーワード)
 - [リポジトリ構成](#リポジトリ構成)
 - [ライセンス](#ライセンス)
-- [言語](#言語)
+- [English](#english)
 
 ---
 
@@ -50,17 +50,16 @@
 
 ```bash
 # 1) ダウンロードして解凍
-#    dist/l1mind-skill-v1.4.1.zip  → l1mind/ が展開されます（単一スキル、zip 直下は l1mind/ のみ）
+ #    dist/l1mind-skill-v1.0.0.zip  → l1mind/ フォルダーが展開されます
 # 2) スキルディレクトリへ配置（Windows）
 #    C:\Users\<ユーザー名>\.workbuddy\skills\l1mind\
 #    中身：SKILL.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html（LICENSE・LICENSE-CONTENT も同梱）
 # 3) WorkBuddy を再起動するとスキル一覧に「L1思考执行体系（l1mind）」が現れます
 # 4) 動作確認（任意）
 python scripts/lookup.py stats
-python scripts/lookup.py route "该不该换工作"
 ```
 
-インストール後は「帮我按 L1 的流程分析一下该不该换工作」（L1 のプロセスで転職すべきか分析して）のように聞くだけです。英語の質問（"Should I quit my job to start a startup?"）も受け付けます。
+インストール後は「帮我按 L1 的流程分析一下该不该换工作」（L1 のプロセスで転職すべきか分析して）のように聞くだけです。
 
 ## 10 ステップのプロセス
 
@@ -146,7 +145,6 @@ python scripts/lookup.py route "该不该换工作"
 `l1mind` Skill ＝ `SKILL.md`（ルールと使い方）＋ `scripts/lookup.py`（依存ゼロ・読み取り専用の検索）＋ `assets/`（コントロールセンターのスナップショット、フォールバックのデータ源）。
 
 ```bash
-python scripts/lookup.py route "该不该换工作"                     # 一文ルーター：対象か／ティア／候補プール／主・予備・検証
 python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 ＋ 6×6 ＋ kind 分布
 python scripts/lookup.py search 漏斗 --d 岗位 --limit 20         # マトリクス＋カードを検索（★＝解剖カードあり）
 python scripts/lookup.py pool --f 2 --l 4                        # 主用途列を固定した後の層横断候補プール
@@ -157,7 +155,6 @@ python scripts/lookup.py sync                                    # マスター�
 
 - データ源の優先順位：`--html パス` → 環境変数 `SZXT_HTML` → `assets/` スナップショット（同梱、別マシンでも動作）。
 - フィルター：`--l 層`、`--f 用途列`、`--d 領域`（例：`--d 岗位` で職種項目を全件）、`--limit`。
-- `route` は**キーワード規則であり意味理解ではありません**。中国語の口語拡張と英→中の語彙ブリッジを行い、翻訳・雑談・コーディング依頼には `NONE` を返します。候補は検索上のヒントなので、配置前に必ず `pool` で全体を走査して確認してください。25 件のテスト記録と既知の限界は [`docs/validation.md`](docs/validation.md) にあります。
 
 ## 14 ページのコントロールセンター
 
@@ -184,35 +181,26 @@ python scripts/lookup.py sync                                    # マスター�
 
 ## バージョン履歴
 
-- **v1.4.1**（2026-12-28）カードライブラリ 229→244：職種の思考と構造カード 12 枚（漏斗診断／ライフサイクルマーケティング／ユーザーセグメント運営／継続率カーブ／損益分岐 ROI／SPIN 営業法／顧客ヘルススコア／需要優先順位付け／S&OP 需給調整／デューデリジェンス／動的価格設定／単店モデル UE）＋汎用骨格カード 4 枚（コンバージョンファネル／顧客ライフサイクル／RFM モデル／NPS 純推奨値）を追加。誤りの是正と重複整理：同物異名・誤命名 14 件を削除、2 件の定義を統合（マトリクス 1561→1547、汎用 1340→1326、兼層 266→264）、重複カード 1 枚を削除、8 枚のカード文中の参照名をマトリクスに合わせる。職種サブスキルとプラグインマニフェストを撤回し、リポジトリは単一の `l1mind` スキルのみに。六歩チェック・境界・ルールは変更なし。
-- **v1.4.0**（2026-12-28）Skill 1.4：`lookup.py route` 一文ルーターを追加（対象判定／ティア／候補プール／主 1・予備 1・検証 1、英語の質問にも語彙ブリッジで対応）。Skill からマシン固有の絶対パスを全廃し、同梱 `assets/` スナップショットのみ参照。リポジトリを `skills/l1mind/` の標準構成へ移行。`docs/validation.md` の自己点検記録を追加。README を多言語化（中文主＋EN／JA／KO／ES）。
-- **v1.3.0**（2026-12-28）⑬ システムマニュアルを追加（10 節：紹介／原理／機能／フロー／構造／使い方／境界／バージョン／落とし穴／ノードの取捨）。全 14 ページ。Skill 1.3.0。デュアルライセンス化：コード MIT ＋ コンテンツ CC BY-NC-SA 4.0。
-- **v1.2.0**（2026-12-28）マンガー 100 のうち体系に無かった 36 件を補完（1304→1340）。職種経験 221 件／57 職種／7 ファミリーを追加（→1561）。⓪ 全体像と ⑫ 職種マップを追加。カードの kind を 8 種に統一。「全体走査／配置」「予備は検証ではない」を明文化。
-- **v1.1.0**（2026-12-27）同物異名の重複 21 件を整理。重複 `MVP 最小可行产品` を削除。L2 `风险转移`→`群体冒险转移`。16 枚のカードに 296 段落のタグを補完。層の動的生成化。9 ティアの宙に浮いたツール名を修正。Skill を新設。
-- **v1.0.0**（2026-12-26）11 ページを無損失で単一ファイルのコントロールセンターに統合（マトリクス 1326／カード 230／ルールセンター）。
+- **v1.0.0**（2026-12-29）正式版：マトリクス 1547 件（汎用ツール／モデル 1326 件＋職種経験 221 件）、カードライブラリ 244 枚（職種の思考と構造カード 12 枚＋汎用骨格カード 4 枚を含む）、コントロールセンター 14 ページ（⓪–⑬）、単一の `l1mind` Skill（`skill/`：`SKILL.md`・`scripts/lookup.py`・`assets/` スナップショット）、多言語 README（中文主＋EN／JA／KO／ES）、デュアルライセンス（コード MIT＋コンテンツ CC BY-NC-SA 4.0）。
 
 ## キーワード
 
 メンタルモデル · 思考モデル · 思考ツール · 意思決定フレームワーク · 意思決定プロセス · 認知バイアス · チャーリー・マンガー 100 のメンタルモデル · 多元思考モデル · 問題分析 · 振り返り · エラー防止 · チェックリスト · 職種経験 · コンバージョンファネル · ユーザーライフサイクル · リテンションカーブ · 単一ファイル · オフライン Web · ネット不要 · ナレッジベース · セカンドブレイン · AI Skill · WorkBuddy Skill · Claude Code Skill · Agent Skill
 
-English: mental models · thinking models · decision-making framework · cognitive bias checklist · second brain · AI agent skill · single-file HTML · offline · Munger 100 mental models · role thinking frameworks · operations funnel · retention curve · anatomy cards
+mental models · thinking models · thinking toolkit · decision-making framework · decision journal · cognitive bias checklist · problem-solving framework · second brain · personal knowledge base · AI agent skill · WorkBuddy skill · Claude Code skill · single-file HTML · offline · no dependencies · Chinese · Munger 100 mental models · role playbooks · operations funnel · retention curve · anatomy cards
 
 ## リポジトリ構成
 
 ```
 L1mind/
 ├─ index.html                              ← コントロールセンター（14 ページ内蔵、GitHub Pages のトップ、1.4 MB 単一ファイル）
-├─ skills/
-│  └─ l1mind/                              ← スキル（単一）
-│     ├─ SKILL.md                          ← ルール＋使い方＋コマンド
-│     ├─ scripts/lookup.py                 ← 依存ゼロの読み取り専用検索（route/stats/search/pool/card/versions/sync）
-│     └─ assets/思考执行体系·单文件总控.html   ← コントロールセンターのスナップショット（index.html と同源）
+├─ skill/
+│  ├─ SKILL.md                             ← ルール＋使い方＋コマンド
+│  ├─ scripts/lookup.py                    ← 依存ゼロの読み取り専用検索（stats/search/pool/card/versions/sync）
+│  └─ assets/思考执行体系·单文件总控.html      ← コントロールセンターのスナップショット（index.html と同源）
 ├─ dist/
-│  └─ l1mind-skill-v1.4.1.zip              ← Skill パッケージ（展開すると l1mind/ のみ）、Release で公開
+│  └─ l1mind-skill-v1.0.0.zip              ← Skill パッケージ（展開すると l1mind/ フォルダー）、Release で公開
 ├─ docs/
-│  ├─ competitive-analysis.md              ← 露出キーワードとチャネル調査（露出最適化のみ、比較なし、中国語）
-│  ├─ growth-playbook.md                   ← 露出／SEO／キーワード作戦表（中国語）
-│  ├─ validation.md                        ← v1.4.1 自己点検記録（データ整合／route ケース／既知の限界）
 │  ├─ preview-*.png                        ← ページプレビュー
 │  └─ social-preview-1280x640.png          ← ソーシャルプレビュー
 ├─ LICENSE                                 ← コード：MIT
@@ -222,12 +210,13 @@ L1mind/
 └─ 思考执行体系·单文件总控.html              ← index.html と同一 MD5 のコピー
 ```
 
+
 ## ライセンス
 
 | 対象 | 範囲 | ライセンス |
 |---|---|---|
-| **コード** | `skills/l1mind/scripts/lookup.py`、`index.html` のスクリプトとスタイル | [MIT](LICENSE) |
-| **コンテンツ** | マトリクス 1547 件のデータ、244 枚の解剖カード、57 職種の経験、システムマニュアル、ページ文言、`skills/l1mind/SKILL.md`、`docs/` の文書とプレビュー画像 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
+| **コード** | `skill/scripts/lookup.py`、`index.html` のスクリプトとスタイル | [MIT](LICENSE) |
+| **コンテンツ** | マトリクス 1547 件のデータ、244 枚の解剖カード、57 職種の経験、システムマニュアル、ページ文言、`skill/SKILL.md`、`docs/` のプレビュー画像 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
 
 - **無料（非商用）**：個人の学習、研究、非商用の共有と改変 — 出典表示、変更の明記、派生作品は同一ライセンスで共有。
 - **商用ライセンスが必要**：社内研修、有料講座／コミュニティ、対外サービス、SaaS や商用製品への組み込み — [Issues](https://github.com/gooooddayy/L1mind/issues) へ連絡するか [@gooooddayy](https://github.com/gooooddayy) まで。CC ライセンスは非独占で、著作権者は別途許諾できます。
@@ -237,14 +226,29 @@ L1mind/
 
 ---
 
-## 言語
+## English
 
-| 言語 | ファイル | 備考 |
-|---|---|---|
-| **簡体字中国語（主）** | [README.md](README.md) | マスター。最も完全で、最初に更新 |
-| English | [README.en.md](README.en.md) | Full English README |
-| **日本語** | `README.ja.md` | 本ファイル |
-| 한국어 | [README.ko.md](README.ko.md) | 한국어 README |
-| Español | [README.es.md](README.es.md) | README en español |
+**L1mind — an offline, single-file "Thinking-Execution System" + an AI agent skill that turns "thinking it through" into a 10-step, gate-checked process.**
 
-> 翻訳と中国語マスターに差異がある場合は、中国語マスターを優先します。
+It ships in two forms:
+
+- **`index.html`** — a 14-page, zero-dependency, single-file web app (~1.4 MB, opens straight in a browser, no network needed; rules are stored in your own browser).
+- **`l1mind` skill** — a folder with `SKILL.md`, a zero-dependency lookup CLI (`scripts/lookup.py`) and a snapshot of the web app. Unzip [`dist/l1mind-skill-v1.0.0.zip`](dist/l1mind-skill-v1.0.0.zip) into your agent's skills directory (e.g. `~/.workbuddy/skills/l1mind/`) and restart.
+
+**The 10-step process**
+
+`0 tier → 01 define → 01.5 mandate → 02 choose flow → 03 arm tools (1 primary + 1 backup + 1 independent verifier) → 04A diverge → Gate C → 04B converge → 05 error gate → 06 three-layer output`
+
+**What's inside**
+
+- **1547 entries in a 6-layer × 6-use matrix** (explain · decompose · generate · choose · prevent-error · warn): 1326 general tools / models (incl. 35 Munger-100 models added to complete the set) + **221 role playbooks across 57 roles in 7 families**.
+- **244 anatomy cards** (incl. 12 role thinking-and-architecture cards + 4 general backbone cards) with 23 fields each: premises, boundaries, failure conditions, costs, verification criteria.
+- **9 decision tiers (V1–V9)** and **1 primary + 1 backup + 1 independent verifier** — three different sources, so a backup can't double as the verifier (guards against tool misuse, single-tool bias and self-confirmation).
+- **Gates that stop sloppy shortcuts**: a convergence gate that blocks premature convergence, a tri-state error gate, and a mandatory "stop-proof sentence" if you stop early: *"doing X next would not change Y, because Z"*.
+- **57-role experience map** (7 families): different roles share the same craft — some lean toward conversion, some toward retention, some toward efficiency, some toward risk control.
+- **Zero-dependency lookup CLI** for agents: `stats / search / pool / card / versions / sync`.
+
+
+**License**: code [MIT](LICENSE) · content [CC BY-NC-SA 4.0](LICENSE-CONTENT). Personal / non-commercial use is free with attribution; commercial use (corporate training, paid courses, client work, SaaS or product integration) needs a separate commercial license — open an issue.
+
+**Keywords**: mental models, thinking models, decision-making framework, cognitive bias checklist, second brain, AI agent skill, WorkBuddy skill, Claude Code skill, single-file HTML, offline, Chinese, Munger 100 mental models, role playbooks, decision journal, problem-solving framework.
