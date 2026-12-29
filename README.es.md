@@ -2,15 +2,15 @@
 
 [简体中文（主）](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español**
 
-**Una app web de un solo archivo, sin conexión, más un skill de agente de IA: convierte «pensarlo bien» en un proceso de 10 pasos con puertas de control, e incluye un inventario de 1561 herramientas de pensamiento.**
+**Una app web de un solo archivo, sin conexión, más un skill de agente de IA: convierte «pensarlo bien» en un proceso de 10 pasos con puertas de control, e incluye un inventario de 1547 herramientas de pensamiento.**
 
 > Primero el nivel → definir → elegir flujo → armar herramientas (1 principal · 1 respaldo · 1 verificador) → divergir → puerta de convergencia → ejecutar → puerta de error → salida en tres capas.  
 > No se trata de maximizar el análisis ni de usar todas las herramientas: se trata de **pensar con límites**.
 
 [![GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-GitHub%20Pages-1f5fa8)](https://gooooddayy.github.io/L1mind/)
-[![Release](https://img.shields.io/badge/release-v1.4.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
+[![Release](https://img.shields.io/badge/release-v1.4.1-b0432c)](https://github.com/gooooddayy/L1mind/releases)
 
-**Descargar el skill de IA**: [`dist/l1mind-skill-v1.4.0.zip`](dist/l1mind-skill-v1.4.0.zip)
+**Descargar el skill de IA**: [`dist/l1mind-skill-v1.4.1.zip`](dist/l1mind-skill-v1.4.1.zip)
 
 ---
 
@@ -20,7 +20,7 @@
 - [Inicio rápido](#inicio-rápido)
 - [El proceso de 10 pasos](#el-proceso-de-10-pasos)
 - [Nueve niveles V1–V9](#nueve-niveles-v1v9)
-- [La matriz de 1561 herramientas](#la-matriz-de-1561-herramientas)
+- [La matriz de 1547 herramientas](#la-matriz-de-1547-herramientas)
 - [Armar herramientas](#armar-herramientas-1-principal-1-respaldo-1-verificador)
 - [Mapa de experiencia por rol](#mapa-de-experiencia-por-rol)
 - [Skill de IA](#skill-de-ia)
@@ -50,7 +50,7 @@
 
 ```bash
 # 1) Descargar y descomprimir
-#    dist/l1mind-skill-v1.4.0.zip  → l1mind/ (skill principal) y l1mind-role-growth/ (skill de rol opcional)
+#    dist/l1mind-skill-v1.4.1.zip  → se descomprime en l1mind/ (un único skill; el zip solo contiene la carpeta l1mind/)
 # 2) Copiar al directorio de skills (Windows)
 #    C:\Users\<usuario>\.workbuddy\skills\l1mind\
 #    Debe contener: SKILL.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (más LICENSE y LICENSE-CONTENT)
@@ -98,22 +98,22 @@ Una vez instalado, basta preguntar: 「帮我按 L1 的流程分析一下该不�
 | V8 | Procedimiento estándar | Rendimiento, costo y consistencia | Repetición de alta frecuencia, hace falta consistencia |
 | V9 | Revisión y calibración | Aprendizaje y calibración | Post-mortems, recalibrar el juicio |
 
-## La matriz de 1561 herramientas
+## La matriz de 1547 herramientas
 
 **Las filas son la escala de abstracción y costo; las columnas son la función; el dominio es solo un índice de procedencia.**
 
 | Capa | Nombre | Pregunta que responde | Entradas |
 |---|---|---|---|
-| L1 | Meta · paradigmas | ¿Por qué creerlo? | 124 |
-| L2 | Juicio · modelos mentales | ¿Cómo pensar? | 326 |
-| L3 | Estructura · marcos | ¿Cómo disponerlo? | 322 |
-| L4 | Proceso · métodos | ¿En qué orden? | 318 |
-| L5 | Fórmula · modelos | ¿Qué se puede calcular? | 316 |
-| L6 | Acción · listas y movimientos | ¿Qué hacer ahora? | 155 |
+| L1 | Meta · paradigmas | ¿Por qué creerlo? | 123 |
+| L2 | Juicio · modelos mentales | ¿Cómo pensar? | 323 |
+| L3 | Estructura · marcos | ¿Cómo disponerlo? | 320 |
+| L4 | Proceso · métodos | ¿En qué orden? | 316 |
+| L5 | Fórmula · modelos | ¿Qué se puede calcular? | 311 |
+| L6 | Acción · listas y movimientos | ¿Qué hacer ahora? | 154 |
 
-- Seis columnas de uso: `explicar / descomponer / generar / elegir / prevenir error / advertir`; una herramienta puede ocupar varias y **266 entradas** también cuelgan de otra capa (`x`).
-- **1561 entradas** = 1340 herramientas / modelos generales + 221 jugadas de rol.
-- **229 tarjetas de anatomía** con 23 campos cada una: premisas, límites, condiciones de fallo, semántica / corolarios / supuestos implícitos / implicaciones de valor, costo, criterios de verificación — sin ninguna discrepancia con la matriz en capa / columnas de uso / dominio / capa múltiple.
+- Seis columnas de uso: `explicar / descomponer / generar / elegir / prevenir error / advertir`; una herramienta puede ocupar varias y **264 entradas** también cuelgan de otra capa (`x`).
+- **1547 entradas** = 1326 herramientas / modelos generales + 221 entradas de experiencia por rol.
+- **244 tarjetas de anatomía** (incluye 12 tarjetas de pensamiento y arquitectura por rol + 4 tarjetas troncales generales) con 23 campos cada una: premisas, límites, condiciones de fallo, semántica / corolarios / supuestos implícitos / implicaciones de valor, costo, criterios de verificación — sin ninguna discrepancia con la matriz en capa / columnas de uso / dominio / capa múltiple.
 - Los tipos de tarjeta usan exactamente **8 valores canónicos**: metáfora conceptual / modelo mental / marco analítico / metodología / marco de decisión / lista de verificación / modelo formal / paradigma meta (término paraguas).
 
 ## Armar herramientas: 1 principal, 1 respaldo, 1 verificador
@@ -125,7 +125,7 @@ Una vez instalado, basta preguntar: 「帮我按 L1 的流程分析一下该不�
 
 ## Mapa de experiencia por rol
 
-**57 roles · 7 familias · 221 jugadas de rol**, todas entran en la matriz con los campos habituales (nombre / capa / columnas de uso / dominio / resumen de una línea) con prefijo de dominio `岗位·`; la página del mapa de roles añade otra vista.
+**57 roles · 7 familias · 221 entradas de experiencia por rol**, todas entran en la matriz con los campos habituales (nombre / capa / columnas de uso / dominio / resumen de una línea) con prefijo de dominio `岗位·`; la página del mapa de roles añade otra vista.
 
 | Familia | Entradas | Roles representativos |
 |---|---|---|
@@ -139,6 +139,7 @@ Una vez instalado, basta preguntar: 「帮我按 L1 的流程分析一下该不�
 
 > Lente central: **muchos roles practican el mismo oficio; unos se inclinan a la conversión, otros a la retención, otros a la eficiencia y otros al control de riesgo.**  
 > Ej.: el embudo de conversión de operaciones = el pipeline de ventas = el embudo de reclutamiento; el marketing de ciclo de vida en dominio privado = las renovaciones de customer success = el recall de recompra de una tienda.
+> El núcleo de estas entradas de rol es el pensamiento y la arquitectura (posición en la cadena, variables clave, orden de los trade-offs), no guiones específicos del puesto; 12 de ellas ya son tarjetas de anatomía de 23 campos (漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE), acompañadas de 4 tarjetas troncales generales (转化漏斗 / 用户生命周期 / RFM 模型 / NPS 净推荐值).
 
 ## Skill de IA
 
@@ -146,7 +147,7 @@ El skill `l1mind` = `SKILL.md` (reglas de operación y uso) + `scripts/lookup.py
 
 ```bash
 python scripts/lookup.py route "该不该换工作"                     # enrutador de una frase: ¿aplica? nivel, pool de candidatos + 1+1+1
-python scripts/lookup.py stats                                  # 1561 / 266 / 132 / 229 + 6×6 + distribución de kind
+python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 + 6×6 + distribución de kind
 python scripts/lookup.py search 漏斗 --d 岗位 --limit 20         # busca en matriz + tarjetas (★ = tiene tarjeta de anatomía)
 python scripts/lookup.py pool --f 2 --l 4                        # pool de candidatos entre capas tras fijar la columna de uso
 python scripts/lookup.py card "MVP 最小化可执行"                  # tarjeta completa de 23 campos; sin tarjeta: entrada + guía de seis pasos
@@ -167,8 +168,8 @@ python scripts/lookup.py sync                                    # refrescar la 
 | ② | Encuadre · elección de flujo — dos puertas frontales | Encuadre 01 en 7 campos → 01.5 → 02 elección de flujo |
 | ③ | Hoja de mandato 01.5 | Límites, metas y alineación de salida F01–F12 |
 | ④ | Armar herramientas — tarjeta en el sitio | Fijar columna de uso → 1 principal, 1 respaldo, 1 verificador → tres casillas → verificación de interfaz y presupuesto |
-| ⑤ | Matriz de herramientas de pensamiento | 1561 entradas, 6 capas × 6 usos, búsqueda, filtro, saltos entre filas |
-| ⑥ | Biblioteca de tarjetas de anatomía | 229 tarjetas × 23 campos |
+| ⑤ | Matriz de herramientas de pensamiento | 1547 entradas, 6 capas × 6 usos, búsqueda, filtro, saltos entre filas |
+| ⑥ | Biblioteca de tarjetas de anatomía | 244 tarjetas × 23 campos |
 | ⑦ | Anatomía · movimientos estándar y plantilla | Formulario QA de 23 campos |
 | ⑧ | Optimización de ejecución · mapa de conflictos y complementos | Qué herramienta gana un conflicto y cómo se complementan |
 | ⑨ | Ejecución · puerta de error y anti-truncado | 04A → puerta C → 04B → 05 tres estados |
@@ -179,13 +180,14 @@ python scripts/lookup.py sync                                    # refrescar la 
 
 ![Vista previa de la página de resumen](docs/preview-overview.png)
 
-> Frente a proyectos comparables, la diferencia de L1mind es el conjunto de cinco piezas: **inventario de herramientas × mecanismo de armado con contrapesos complementarios × flujo de ejecución con puertas × experiencia por rol × un solo archivo sin conexión**.
+> L1mind es un sistema de pensamiento y ejecución en un solo archivo y sin conexión: **inventario de herramientas × mecanismo de armado con contrapesos complementarios × flujo de ejecución con puertas × experiencia por rol × manual del sistema** en un solo HTML, más un skill de IA de consulta en solo lectura.
 
 ## Historial de versiones
 
-- **v1.4.0** (2026-12-28) Skill 1.4: nuevo enrutador de una frase `lookup.py route` (¿aplica? / nivel / pool de candidatos / 1 principal + 1 respaldo + 1 verificador, con puente para preguntas en inglés); el skill ya no contiene rutas absolutas de máquina y lee solo la instantánea `assets/` incluida; el repositorio pasa a la estructura estándar `skills/l1mind/` y añade el subskill de rol `l1mind-role-growth` (54 jugadas de crecimiento y operaciones); manifiestos `.claude-plugin/` y registro de autochequeo `docs/validation.md`; README multilingüe (maestro en chino + EN / JA / KO / ES).
+- **v1.4.1** (2026-12-28) Biblioteca de tarjetas 229 → 244: se añadieron 12 tarjetas de pensamiento y arquitectura por rol (漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE) + 4 tarjetas troncales generales (转化漏斗 / 用户生命周期 / RFM 模型 / NPS 净推荐值); correcciones y deduplicación: se eliminaron 14 entradas duplicadas o mal nombradas, se fusionaron 2 definiciones (matriz 1561 → 1547, general 1340 → 1326, multicapa 266 → 264), se eliminó 1 tarjeta duplicada y se alinearon con la matriz los nombres de herramienta citados en 8 tarjetas; se revirtieron el subskill de rol y los manifiestos de plugin: el repositorio conserva un único skill `l1mind`; la comprobación de seis pasos, los límites y las reglas no cambian.
+- **v1.4.0** (2026-12-28) Skill 1.4: nuevo enrutador de una frase `lookup.py route` (¿aplica? / nivel / pool de candidatos / 1 principal + 1 respaldo + 1 verificador, con puente para preguntas en inglés); el skill ya no contiene rutas absolutas de máquina y lee solo la instantánea `assets/` incluida; el repositorio pasa a la estructura estándar `skills/l1mind/`; se añade el registro de autochequeo `docs/validation.md`; README multilingüe (maestro en chino + EN / JA / KO / ES).
 - **v1.3.0** (2026-12-28) Nueva página ⑬ manual del sistema (10 secciones: introducción / principios / funciones / flujo / estructura / uso / límites / versiones / trampas / disyuntivas); 14 páginas; skill 1.3.0; doble licencia: código MIT + contenido CC BY-NC-SA 4.0.
-- **v1.2.0** (2026-12-28) Se añadieron 36 modelos de Munger-100 que faltaban (1304 → 1340); 221 jugadas de rol / 57 roles / 7 familias (→ 1561); páginas ⓪ resumen y ⑫ mapa de roles; tipos de tarjeta unificados en 8; se aclaran «escanear todo / armar» y «un respaldo no es un verificador».
+- **v1.2.0** (2026-12-28) Se añadieron 36 modelos de Munger-100 que faltaban (1304 → 1340); 221 entradas de experiencia por rol / 57 roles / 7 familias (→ 1561); páginas ⓪ resumen y ⑫ mapa de roles; tipos de tarjeta unificados en 8; se aclaran «escanear todo / armar» y «un respaldo no es un verificador».
 - **v1.1.0** (2026-12-27) Se eliminaron 21 alias duplicados; se eliminó el duplicado `MVP 最小可行产品`; L2 `风险转移` → `群体冒险转移`; se añadieron etiquetas a 16 tarjetas (296 párrafos); generación dinámica de capas; se corrigieron nombres de herramientas colgantes en los nueve niveles; se creó el skill.
 - **v1.0.0** (2026-12-26) Se fusionaron 11 páginas sin pérdida en un solo archivo (matriz 1326 / tarjetas 230 / centro de reglas).
 
@@ -195,7 +197,7 @@ modelos mentales · modelos de pensamiento · herramientas de pensamiento · mar
 
 中文: 思维模型 · 思考工具 · 决策框架 · 决策流程 · 认知偏差 · 查理芒格 100 个思维模型 · 多元思维模型 · 问题分析 · 复盘 · 防错 · 岗位经验 · 单文件 · 离线网页 · 不联网 · 知识库 · 第二大脑 · AI Skill
 
-English: mental models · thinking models · decision-making framework · cognitive bias checklist · second brain · AI agent skill · single-file HTML · offline · Munger 100 mental models · role playbooks · operations funnel · retention curve · anatomy cards
+English: mental models · thinking models · decision-making framework · cognitive bias checklist · second brain · AI agent skill · single-file HTML · offline · Munger 100 mental models · role thinking frameworks · operations funnel · retention curve · anatomy cards
 
 ## Estructura del repositorio
 
@@ -203,18 +205,16 @@ English: mental models · thinking models · decision-making framework · cognit
 L1mind/
 ├─ index.html                              ← centro de control (14 páginas embebidas, inicio de GitHub Pages, 1.3 MB en un archivo)
 ├─ skills/
-│  ├─ l1mind/                              ← skill principal
-│  │  ├─ SKILL.md                          ← reglas + uso + comandos
-│  │  ├─ scripts/lookup.py                 ← consulta de solo lectura sin dependencias (route/stats/search/pool/card/versions/sync)
-│  │  └─ assets/思考执行体系·单文件总控.html   ← instantánea del centro de control (mismo origen que index.html)
-│  └─ l1mind-role-growth/SKILL.md          ← subskill de rol: 54 jugadas de crecimiento y operaciones
-├─ .claude-plugin/                         ← manifiestos de plugin (plugin.json / marketplace.json)
+│  └─ l1mind/                              ← el skill (único)
+│     ├─ SKILL.md                          ← reglas + uso + comandos
+│     ├─ scripts/lookup.py                 ← consulta de solo lectura sin dependencias (route/stats/search/pool/card/versions/sync)
+│     └─ assets/思考执行体系·单文件总控.html   ← instantánea del centro de control (mismo origen que index.html)
 ├─ dist/
-│  └─ l1mind-skill-v1.4.0.zip              ← paquete del skill (l1mind/ + l1mind-role-growth/), publicado en Releases
+│  └─ l1mind-skill-v1.4.1.zip              ← paquete del skill (al descomprimir solo l1mind/), publicado en Releases
 ├─ docs/
-│  ├─ competitive-analysis.md              ← análisis de competidores (chino)
+│  ├─ competitive-analysis.md              ← estudio de palabras clave y canales de exposición (solo visibilidad, sin benchmarking; chino)
 │  ├─ growth-playbook.md                   ← plan de exposición / SEO / palabras clave (chino)
-│  ├─ validation.md                        ← registro de autochequeo v1.4 (consistencia / casos route / límites conocidos)
+│  ├─ validation.md                        ← registro de autochequeo v1.4.1 (consistencia de datos / casos de route / límites conocidos)
 │  ├─ preview-*.png                        ← vistas previas de páginas
 │  └─ social-preview-1280x640.png          ← vista previa social
 ├─ LICENSE                                 ← código: MIT
@@ -229,7 +229,7 @@ L1mind/
 | Parte | Cubre | Licencia |
 |---|---|---|
 | **Código** | `skills/l1mind/scripts/lookup.py`, scripts y estilos de `index.html` | [MIT](LICENSE) |
-| **Contenido** | los datos de la matriz de 1561 entradas, 229 tarjetas de anatomía, experiencia de 57 roles, manual del sistema, textos de página, `skills/l1mind/SKILL.md`, `skills/l1mind-role-growth/SKILL.md`, `docs/` e imágenes de vista previa | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
+| **Contenido** | los datos de la matriz de 1547 entradas, 244 tarjetas de anatomía, experiencia de 57 roles, manual del sistema, textos de página, `skills/l1mind/SKILL.md`, `docs/` e imágenes de vista previa | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
 
 - **Gratis (no comercial)**: estudio personal, investigación, compartir y modificar sin fines comerciales — con atribución, indicando cambios y compartiendo derivados bajo la misma licencia.
 - **Licencia comercial requerida**: formación corporativa, cursos / comunidades de pago, servicios a clientes, integración en SaaS o productos comerciales — abre un [issue](https://github.com/gooooddayy/L1mind/issues) o contacta a [@gooooddayy](https://github.com/gooooddayy). La licencia CC no es exclusiva; el titular puede licenciar por separado.

@@ -1,15 +1,15 @@
 # L1 思考执行体系 · L1mind
 
-**一个不联网的单文件网页 + 一个 AI Agent Skill：把「想清楚」拆成 10 步可验收的流程，并自带 1561 件思考工具库存。**
+**一个不联网的单文件网页 + 一个 AI Agent Skill：把「想清楚」拆成 10 步可验收的流程，并自带 1547 件思考工具库存。**
 
 > 先定档 → 再定性 → 选流程 → 配工具（1 主 1 备 1 验）→ 发散 → 收敛门 → 执行 → 防错门 → 三层输出。  
 > 不是把分析做满、把工具用全，而是**有边界地辅助思考**。
 
 [![GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-GitHub%20Pages-1f5fa8)](https://gooooddayy.github.io/L1mind/)
-[![Release](https://img.shields.io/badge/release-v1.4.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
+[![Release](https://img.shields.io/badge/release-v1.4.1-b0432c)](https://github.com/gooooddayy/L1mind/releases)
 
 **语言**：简体中文（主）· [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)  
-**AI Skill 下载即用**：[`dist/l1mind-skill-v1.4.0.zip`](dist/l1mind-skill-v1.4.0.zip)
+**AI Skill 下载即用**：[`dist/l1mind-skill-v1.4.1.zip`](dist/l1mind-skill-v1.4.1.zip)
 
 ---
 
@@ -19,7 +19,7 @@
 - [快速开始](#快速开始)
 - [十步流程：0 → 06](#十步流程0--06)
 - [九档定档 V1–V9](#九档定档-v1v9)
-- [1561 件工具矩阵：6 层 × 6 用](#1561-件工具矩阵6-层--6-用)
+- [1547 件工具矩阵：6 层 × 6 用](#1547-件工具矩阵6-层--6-用)
 - [配工具：1 主 1 备 1 验](#配工具1-主-1-备-1-验)
 - [岗位经验地图：57 个岗位 × 7 大族](#岗位经验地图)
 - [AI Skill：装进 WorkBuddy / Agent 就能查](#ai-skill装进-workbuddy--agent-就能查)
@@ -49,8 +49,8 @@
 
 ```bash
 # 1) 下载并解压
-#    dist/l1mind-skill-v1.4.0.zip  → 解压后得到 l1mind/（主技能）与 l1mind-role-growth/（岗位子技能，可选）
-# 2) 放到技能目录（Windows；岗位子技能 l1mind-role-growth/ 放同级目录即可，不装也能用主技能）
+#    dist/l1mind-skill-v1.4.1.zip  → 解压后得到 l1mind/（单一技能；zip 顶层只有 l1mind/ 一个目录）
+# 2) 放到技能目录（Windows）
 #    C:\Users\<用户名>\.workbuddy\skills\l1mind\
 #    目录内应有：SKILL.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html（另含 LICENSE、LICENSE-CONTENT 两份协议）
 # 3) 重启 WorkBuddy，技能列表出现「L1思考执行体系（l1mind）」
@@ -97,22 +97,22 @@ python scripts/lookup.py route "该不该换工作"
 | V8 | 标准作业版 | 吞吐、成本与一致性 | 高频重复、要一致 |
 | V9 | 复盘校准版 | 学习与校准 | 事后复盘、校准判断 |
 
-## 1561 件工具矩阵：6 层 × 6 用
+## 1547 件工具矩阵：6 层 × 6 用
 
 **行是抽象度与成本刻度，列才是功能；领域只是出身索引。**
 
 | 层 | 名字 | 回答的问题 | 条目数 |
 |---|---|---|---|
-| L1 | 元层 · 范式 | 凭什么相信 | 124 |
-| L2 | 判断层 · 心智模型 | 怎么想 | 326 |
-| L3 | 结构层 · 框架 | 怎么摆开 | 322 |
-| L4 | 流程层 · 方法 | 按什么顺序做 | 318 |
-| L5 | 算式层 · 模型 | 算得出数 | 316 |
-| L6 | 操作层 · 清单与动作 | 现在做什么 | 155 |
+| L1 | 元层 · 范式 | 凭什么相信 | 123 |
+| L2 | 判断层 · 心智模型 | 怎么想 | 323 |
+| L3 | 结构层 · 框架 | 怎么摆开 | 320 |
+| L4 | 流程层 · 方法 | 按什么顺序做 | 316 |
+| L5 | 算式层 · 模型 | 算得出数 | 311 |
+| L6 | 操作层 · 清单与动作 | 现在做什么 | 154 |
 
-- 横轴 6 个用途列：`解释 / 拆解 / 生成 / 选择 / 防错 / 警示`；一件工具可挂多列；跨层兼挂（`x`）266 件。
-- **1561 件** = 通用工具 / 模型 1340 条 ＋ 岗位经验 221 条。
-- **229 张 23 格解剖卡**：前提、边界、失效条件、语义 / 推论 / 隐含假设 / 价值含义、使用成本、检验标准——与矩阵 层 / 用途列 / 领域 / 兼层 0 差异。
+- 横轴 6 个用途列：`解释 / 拆解 / 生成 / 选择 / 防错 / 警示`；一件工具可挂多列；跨层兼挂（`x`）264 件。
+- **1547 件** = 通用工具 / 模型 1326 条 ＋ 岗位经验 221 条。
+- **244 张 23 格解剖卡**（含 12 张岗位思维与架构卡 + 4 张通用骨干卡）：前提、边界、失效条件、语义 / 推论 / 隐含假设 / 价值含义、使用成本、检验标准——与矩阵 层 / 用途列 / 领域 / 兼层 0 差异。
 - 卡库类型统一 8 类规范值：概念隐喻 / 思维模型 / 分析框架 / 方法论 / 决策框架 / 检查清单 / 形式化模型 / 元层·范式（伞形术语）。
 
 ## 配工具：1 主 1 备 1 验
@@ -124,7 +124,7 @@ python scripts/lookup.py route "该不该换工作"
 
 ## 岗位经验地图
 
-**57 个岗位 · 7 大族 · 221 条岗位打法**，全部先按工具字段（名称 / 层级 / 用途列 / 领域 / 一句话解析）进矩阵，领域前缀 `岗位·`；岗位地图页再做视图。
+**57 个岗位 · 7 大族 · 221 条岗位经验**，全部先按工具字段（名称 / 层级 / 用途列 / 领域 / 一句话解析）进矩阵，领域前缀 `岗位·`；岗位地图页再做视图。
 
 | 岗族 | 条目 | 代表岗位 |
 |---|---|---|
@@ -138,6 +138,7 @@ python scripts/lookup.py route "该不该换工作"
 
 > 核心视角：**很多岗位其实是同一套功夫，只是一个偏转化、一个偏留存、一个偏效率、一个偏风控**。  
 > 例：运营的转化漏斗＝销售的销售漏斗＝招聘的招聘漏斗；私域的生命周期营销＝客户成功的续约管理＝门店的复购召回。
+> 这些岗位经验的内核是思维与架构（链路位置、关键变量、取舍顺序），不是岗位专用话术；其中 12 条已升为 23 格解剖卡（漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE），另配 4 张通用骨干卡（转化漏斗 / 用户生命周期 / RFM 模型 / NPS 净推荐值）。
 
 ## AI Skill：装进 WorkBuddy / Agent 就能查
 
@@ -145,7 +146,7 @@ python scripts/lookup.py route "该不该换工作"
 
 ```bash
 python scripts/lookup.py route "该不该换工作"                     # 一句话路由：是否走链路 / 建议档位 / 候选池 / 1 主 1 备 1 验
-python scripts/lookup.py stats                                  # 1561 / 266 / 132 / 229 + 6×6 + kind 分布
+python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 + 6×6 + kind 分布
 python scripts/lookup.py search 漏斗 --d 岗位 --limit 20         # 检索矩阵 + 卡库（★=有解剖卡）
 python scripts/lookup.py pool --f 2 --l 4                        # 锁定主用途列后的跨行候选池
 python scripts/lookup.py card "MVP 最小化可执行"                  # 23 格全文；无卡给矩阵条目 + 六步过检提示
@@ -165,8 +166,8 @@ python scripts/lookup.py sync                                    # 主文件改�
 | ② | 定性 · 选流程｜前端两闸 | 01 定性七栏 → 01.5 → 02 选流程 |
 | ③ | 01.5 委托确认单 | F01–F12 边界、目标、输出对齐 |
 | ④ | 配工具｜现场配器落单 | 锁用途列 → 1 主 1 备 1 验 → 配器三格 → 接口与预算验 |
-| ⑤ | 思考工具全景矩阵 | 1561 件，6 层 × 6 用检索、筛选、跨行直达 |
-| ⑥ | 工具解剖卡库 | 229 张 × 23 格说明书 |
+| ⑤ | 思考工具全景矩阵 | 1547 件，6 层 × 6 用检索、筛选、跨行直达 |
+| ⑥ | 工具解剖卡库 | 244 张 × 23 格说明书 |
 | ⑦ | 工具解剖 · 标准动作与模板 | 入库质检 23 格表单 |
 | ⑧ | 执行优化 · 冲突与互补图谱 | 工具冲突谁优先、怎么互补 |
 | ⑨ | 执行 · 防错门｜防误截机制 | 04A → 收敛门 C → 04B → 05 三态 |
@@ -177,11 +178,12 @@ python scripts/lookup.py sync                                    # 主文件改�
 
 ![总览页预览](docs/preview-overview.png)
 
-> 与同类项目相比，L1mind 的差异是**工具库存 × 互补制衡的选器机制 × 带闸门的执行流程 × 岗位经验 × 单文件离线**五件套。
+> L1mind 是一个单文件、离线的思考执行系统：把**工具库存 × 互补制衡的选器机制 × 带闸门的执行流程 × 岗位经验 × 系统手册**放进一个 HTML，并配一个只读查询的 AI Skill。
 
 ## 版本迭代记录
 
-- **v1.4.0**（2026-12-28）Skill 升至 1.4：新增 `lookup.py route` 一句话路由（是否走链路 / 建议档位 / 候选池 / 1 主 1 备 1 验，支持英文问法）；skill 去除本机绝对路径、只读随包 `assets/` 快照；仓库改为 `skills/l1mind/` 标准布局并新增岗位子技能 `l1mind-role-growth`（增长运营 54 条）；加 `.claude-plugin/` 清单与 `docs/validation.md` 自检记录；README 多语言（中文主 + EN / JA / KO / ES）。
+- **v1.4.1**（2026-12-28）卡库 229→244：补写 12 张岗位思维与架构卡（漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE）＋ 4 张通用骨干卡（转化漏斗 / 用户生命周期 / RFM 模型 / NPS 净推荐值）；纠错去重：删 14 条同物异名 / 误命名条目、合并 2 条口径（矩阵 1561→1547，通用 1340→1326，带兼层 266→264），删 1 张重复卡，8 张卡文里的引用名对齐矩阵；回退岗位子技能与插件清单，仓库只保留单一 `l1mind` 技能；六步过检、边界与规则不动。
+- **v1.4.0**（2026-12-28）Skill 升至 1.4：新增 `lookup.py route` 一句话路由（是否走链路 / 建议档位 / 候选池 / 1 主 1 备 1 验，支持英文问法）；skill 去除本机绝对路径、只读随包 `assets/` 快照；仓库改为 `skills/l1mind/` 标准布局；新增 `docs/validation.md` 自检记录；README 多语言（中文主 + EN / JA / KO / ES）。
 - **v1.3.0**（2026-12-28）新增 ⑬ 系统手册（10 节：介绍 / 原理 / 功能 / 流程 / 结构 / 用法 / 边界 / 版本 / 踩坑 / 节点取舍）；总控 14 页；Skill 1.3.0（`l1mind`）；双协议授权：代码 MIT + 内容 CC BY-NC-SA 4.0。
 - **v1.2.0**（2026-12-28）补芒格 100 中体系无对应的 36 条（1304→1340）；新增岗位经验 221 条 / 57 岗位 / 7 族（→1561）；新增 ⓪ 总览、⑫ 岗位经验地图；卡库 kind 统一 8 类；补「扫全 / 落单」「备不是验」口径。
 - **v1.1.0**（2026-12-27）清 21 条同物异名重复；删重复 `MVP 最小可行产品`；L2 `风险转移`→`群体冒险转移`；补 16 张卡 296 段标签；layer 动态生成；九档 tools 悬空名修正；建立 skill。
@@ -189,9 +191,9 @@ python scripts/lookup.py sync                                    # 主文件改�
 
 ## 关键词 · Keywords
 
-思维模型 · 思考工具 · 决策框架 · 决策流程 · 认知偏差 · 查理芒格 100 个思维模型 · 多元思维模型 · 问题分析 · 复盘 · 防错 · 校验清单 · 岗位经验 · 转化漏斗 · 用户生命周期 · 留存曲线 · 用户思维 · 运营 / 产品 / 销售 / 供应链 / 财务 / 法务 / 人力 / 投资 / 咨询 / 餐饮 / 零售 / 医疗 / 教育 / 游戏 岗位打法 · 单文件 · 离线网页 · 不联网 · 知识库 · 第二大脑 · 个人方法论 · AI Skill · WorkBuddy Skill · Claude Code Skill · Agent Skill · Prompt 工程
+思维模型 · 思考工具 · 决策框架 · 决策流程 · 认知偏差 · 查理芒格 100 个思维模型 · 多元思维模型 · 问题分析 · 复盘 · 防错 · 校验清单 · 岗位经验 · 转化漏斗 · 用户生命周期 · 留存曲线 · 用户思维 · 运营 / 产品 / 销售 / 供应链 / 财务 / 法务 / 人力 / 投资 / 咨询 / 餐饮 / 零售 / 医疗 / 教育 / 游戏 的岗位经验 · 单文件 · 离线网页 · 不联网 · 知识库 · 第二大脑 · 个人方法论 · AI Skill · WorkBuddy Skill · Claude Code Skill · Agent Skill · Prompt 工程
 
-**English**: mental models · thinking models · thinking toolkit · decision-making framework · decision journal · cognitive bias checklist · problem-solving framework · second brain · personal knowledge base · AI agent skill · WorkBuddy skill · Claude Code skill · single-file HTML · offline · no dependencies · Chinese · Munger 100 mental models · role playbooks · operations funnel · retention curve · anatomy cards
+**English**: mental models · thinking models · thinking toolkit · decision-making framework · decision journal · cognitive bias checklist · problem-solving framework · second brain · personal knowledge base · AI agent skill · WorkBuddy skill · Claude Code skill · single-file HTML · offline · no dependencies · Chinese · Munger 100 mental models · role thinking frameworks · operations funnel · retention curve · anatomy cards
 
 ## 目录结构
 
@@ -199,18 +201,16 @@ python scripts/lookup.py sync                                    # 主文件改�
 L1mind/
 ├─ index.html                              ← 总控网页（14 页内嵌，GitHub Pages 首页，1.3 MB 单文件）
 ├─ skills/
-│  ├─ l1mind/                              ← 主技能
-│  │  ├─ SKILL.md                          ← Skill 说明书（口径 + 用法 + 命令）
-│  │  ├─ scripts/lookup.py                 ← 零依赖只读查询（route/stats/search/pool/card/versions/sync）
-│  │  └─ assets/思考执行体系·单文件总控.html   ← 总控快照（与 index.html 同源）
-│  └─ l1mind-role-growth/SKILL.md          ← 岗位子技能：增长运营 54 条
-├─ .claude-plugin/                         ← 插件清单（plugin.json / marketplace.json）
+│  └─ l1mind/                              ← Skill（单一技能）
+│     ├─ SKILL.md                          ← Skill 说明书（口径 + 用法 + 命令）
+│     ├─ scripts/lookup.py                 ← 零依赖只读查询（route/stats/search/pool/card/versions/sync）
+│     └─ assets/思考执行体系·单文件总控.html   ← 总控快照（与 index.html 同源）
 ├─ dist/
-│  └─ l1mind-skill-v1.4.0.zip              ← Skill 打包（解压得到 l1mind/ + l1mind-role-growth/），已在 Release 发布
+│  └─ l1mind-skill-v1.4.1.zip              ← Skill 打包（解压得到单一 l1mind/），已在 Release 发布
 ├─ docs/
-│  ├─ competitive-analysis.md              ← 竞品分析与调研
+│  ├─ competitive-analysis.md              ← 曝光关键词与渠道调研（只用于优化曝光，不做对标或优劣比较）
 │  ├─ growth-playbook.md                   ← 曝光 / SEO / 关键词作战表
-│  ├─ validation.md                        ← v1.4 自检记录（数据一致性 / route 用例 / 已知局限）
+│  ├─ validation.md                        ← v1.4.1 自检记录（数据一致性 / route 用例 / 已知局限）
 │  ├─ preview-*.png                        ← 页面预览图
 │  └─ social-preview-1280x640.png          ← 仓库分享封面（Social preview）
 ├─ LICENSE                                 ← 代码协议：MIT
@@ -225,7 +225,7 @@ L1mind/
 | 部分 | 覆盖范围 | 协议 |
 |---|---|---|
 | **代码** | `skills/l1mind/scripts/lookup.py`、`index.html` 的脚本与样式 | [MIT](LICENSE) |
-| **内容** | 矩阵 1561 件数据、229 张解剖卡、57 岗位经验、系统手册、页面文案、`skills/l1mind/SKILL.md`、`skills/l1mind-role-growth/SKILL.md`、`docs/` 文档与预览图 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
+| **内容** | 矩阵 1547 件数据、244 张解剖卡、57 岗位经验、系统手册、页面文案、`skills/l1mind/SKILL.md`、`docs/` 文档与预览图 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
 
 - **免费（非商业）**：个人学习、研究、非商业分享与修改 —— 须署名、注明是否改动、衍生作品按同协议共享。
 - **需要商业授权**：企业内训、付费课程 / 社群、对外商业服务、SaaS 或商业产品集成 —— 到 [Issues](https://github.com/gooooddayy/L1mind/issues) 留言或通过 [@gooooddayy](https://github.com/gooooddayy) 联系。CC 授权是非独占的，著作权人可另行授权。

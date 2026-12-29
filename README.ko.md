@@ -2,15 +2,15 @@
 
 [简体中文（主）](README.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md)
 
-**오프라인 단일 파일 웹 앱 + AI 에이전트 Skill. "생각을 정리하는 일"을 검증 가능한 10단계 프로세스로 쪼개고, 1561개의 사고 도구를 내장했습니다.**
+**오프라인 단일 파일 웹 앱 + AI 에이전트 Skill. "생각을 정리하는 일"을 검증 가능한 10단계 프로세스로 쪼개고, 1547개의 사고 도구를 내장했습니다.**
 
 > 먼저 티어 결정 → 정의 → 흐름 선택 → 도구 배치(주 1 · 예비 1 · 검증 1) → 발산 → 수렴 게이트 → 실행 → 오류 게이트 → 3층 출력.  
 > 분석을 최대한 하고 도구를 다 쓰는 것이 아니라, **경계가 있는 사고 보조**를 지향합니다.
 
 [![GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-GitHub%20Pages-1f5fa8)](https://gooooddayy.github.io/L1mind/)
-[![Release](https://img.shields.io/badge/release-v1.4.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
+[![Release](https://img.shields.io/badge/release-v1.4.1-b0432c)](https://github.com/gooooddayy/L1mind/releases)
 
-**AI Skill 다운로드**: [`dist/l1mind-skill-v1.4.0.zip`](dist/l1mind-skill-v1.4.0.zip)
+**AI Skill 다운로드**: [`dist/l1mind-skill-v1.4.1.zip`](dist/l1mind-skill-v1.4.1.zip)
 
 ---
 
@@ -20,7 +20,7 @@
 - [빠른 시작](#빠른-시작)
 - [10단계 프로세스](#10단계-프로세스)
 - [9개 티어 V1–V9](#9개-티어-v1v9)
-- [1561개 도구 매트릭스](#1561개-도구-매트릭스)
+- [1547개 도구 매트릭스](#1547개-도구-매트릭스)
 - [도구 배치 — 주 1 · 예비 1 · 검증 1](#도구-배치--주-1--예비-1--검증-1)
 - [직무 경험 지도](#직무-경험-지도)
 - [AI Skill](#ai-skill)
@@ -50,7 +50,7 @@
 
 ```bash
 # 1) 다운로드 후 압축 해제
-#    dist/l1mind-skill-v1.4.0.zip  → l1mind/(메인)와 l1mind-role-growth/(직무 서브 스킬, 선택)이 풀립니다
+#    dist/l1mind-skill-v1.4.1.zip  → l1mind/가 풀립니다(단일 스킬, zip 최상위 폴더는 l1mind/ 하나)
 # 2) 스킬 디렉터리에 배치(Windows)
 #    C:\Users\<사용자명>\.workbuddy\skills\l1mind\
 #    구성: SKILL.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (LICENSE·LICENSE-CONTENT 포함)
@@ -98,22 +98,22 @@ python scripts/lookup.py route "该不该换工作"
 | V8 | 표준 작업판 | 처리량·비용·일관성 | 고빈도 반복, 일관성 필요 |
 | V9 | 회고 보정판 | 학습과 보정 | 사후 회고, 판단 보정 |
 
-## 1561개 도구 매트릭스
+## 1547개 도구 매트릭스
 
 **행은 추상도와 비용의 눈금, 열이 기능(용도), 영역은 출신 인덱스일 뿐입니다.**
 
 | 층 | 이름 | 답하는 질문 | 항목 수 |
 |---|---|---|---|
-| L1 | 메타층 · 패러다임 | 무엇을 근거로 믿는가 | 124 |
-| L2 | 판단층 · 멘탈 모델 | 어떻게 생각하는가 | 326 |
-| L3 | 구조층 · 프레임워크 | 어떻게 펼치는가 | 322 |
-| L4 | 절차층 · 방법론 | 어떤 순서로 하는가 | 318 |
-| L5 | 산식층 · 모델 | 무엇을 계산하는가 | 316 |
-| L6 | 조작층 · 체크리스트와 행동 | 지금 무엇을 하는가 | 155 |
+| L1 | 메타층 · 패러다임 | 무엇을 근거로 믿는가 | 123 |
+| L2 | 판단층 · 멘탈 모델 | 어떻게 생각하는가 | 323 |
+| L3 | 구조층 · 프레임워크 | 어떻게 펼치는가 | 320 |
+| L4 | 절차층 · 방법론 | 어떤 순서로 하는가 | 316 |
+| L5 | 산식층 · 모델 | 무엇을 계산하는가 | 311 |
+| L6 | 조작층 · 체크리스트와 행동 | 지금 무엇을 하는가 | 154 |
 
-- 가로축 6개 용도 열: `설명 / 분해 / 생성 / 선택 / 오류방지 / 경고`. 한 도구가 여러 열에 걸칠 수 있고, **266개**는 다른 층에도 겸속(`x`).
-- **1561개** = 범용 도구·모델 1340개 + 직무 경험 221개.
-- **229장의 23칸 해부 카드**: 전제, 경계, 실효 조건, 의미 / 추론 / 암묵적 가정 / 가치 함의, 사용 비용, 검증 기준 — 층·용도 열·영역·겸층이 매트릭스와 완전히 일치(차이 0).
+- 가로축 6개 용도 열: `설명 / 분해 / 생성 / 선택 / 오류방지 / 경고`. 한 도구가 여러 열에 걸칠 수 있고, **264개**는 다른 층에도 겸속(`x`).
+- **1547개** = 범용 도구·모델 1326개 + 직무 경험 221개.
+- **244장의 23칸 해부 카드**(직무 사고·구조 카드 12장 + 범용 골격 카드 4장 포함): 전제, 경계, 실효 조건, 의미 / 추론 / 암묵적 가정 / 가치 함의, 사용 비용, 검증 기준 — 층·용도 열·영역·겸층이 매트릭스와 완전히 일치(차이 0).
 - 카드 종류는 **8개 규범값**만 사용: 개념 은유 / 멘탈 모델 / 분석 프레임워크 / 방법론 / 의사결정 프레임워크 / 체크리스트 / 형식화 모델 / 메타층 패러다임(우산 용어).
 
 ## 도구 배치 — 주 1 · 예비 1 · 검증 1
@@ -125,7 +125,7 @@ python scripts/lookup.py route "该不该换工作"
 
 ## 직무 경험 지도
 
-**57개 직무 · 7대 가족 · 221개 직무 플레이**. 모두 일반 도구 항목(이름 / 층 / 용도 열 / 영역 / 한 줄 요약)으로 매트릭스에 들어가며 영역은 `岗位·`로 시작합니다. 직무 지도 페이지가 별도 뷰를 제공합니다.
+**57개 직무 · 7대 가족 · 221개 직무 경험**. 모두 일반 도구 항목(이름 / 층 / 용도 열 / 영역 / 한 줄 요약)으로 매트릭스에 들어가며 영역은 `岗位·`로 시작합니다. 직무 지도 페이지가 별도 뷰를 제공합니다.
 
 | 가족 | 항목 | 대표 직무 |
 |---|---|---|
@@ -139,6 +139,7 @@ python scripts/lookup.py route "该不该换工作"
 
 > 핵심 관점: **많은 직무는 사실 같은 기술을 하고, 어떤 쪽은 전환에, 어떤 쪽은 유지에, 어떤 쪽은 효율에, 어떤 쪽은 리스크 관리에 치우쳐 있을 뿐.**  
 > 예: 운영의 전환 퍼널＝영업의 파이프라인＝채용 퍼널. 프라이빗 도메인 라이프사이클 마케팅＝고객 성공의 갱신 관리＝매장의 재구매 리콜.
+> 이 직무 경험의 핵심은 사고와 구조(체인상 위치, 핵심 변수, 절충의 순서)이며 직무 전용 화법이 아닙니다. 그중 12건은 23칸 해부 카드(퍼널 진단 / 라이프사이클 마케팅 / 사용자 세분화 운영 / 잔존 곡선 / 손익분기 ROI / SPIN 영업법 / 고객 건강 점수 / 요구 우선순위 정렬 / S&OP 판매·운영 계획 / 실사 / 동적 가격 / 단일 매장 모델 UE)로 승격했고, 범용 골격 카드 4장(전환 퍼널 / 사용자 라이프사이클 / RFM 모델 / NPS 순추천지수)을 함께 넣었습니다.
 
 ## AI Skill
 
@@ -146,7 +147,7 @@ python scripts/lookup.py route "该不该换工作"
 
 ```bash
 python scripts/lookup.py route "该不该换工作"                     # 한 문장 라우터: 대상 여부 / 티어 / 후보 풀 / 주·예비·검증
-python scripts/lookup.py stats                                  # 1561 / 266 / 132 / 229 + 6×6 + kind 분포
+python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 + 6×6 + kind 분포
 python scripts/lookup.py search 漏斗 --d 岗位 --limit 20         # 매트릭스 + 카드 검색(★ = 해부 카드 있음)
 python scripts/lookup.py pool --f 2 --l 4                        # 주 용도 열 고정 후 층 횡단 후보 풀
 python scripts/lookup.py card "MVP 最小化可执行"                  # 23칸 전문. 카드 없으면 매트릭스 항목 + 6단계 점검 프롬프트
@@ -167,8 +168,8 @@ python scripts/lookup.py sync                                    # 마스터 수
 | ② | 정의 · 흐름 선택 — 프론트 2게이트 | 01 정의 7칸 → 01.5 → 02 흐름 선택 |
 | ③ | 01.5 위임 확인서 | F01–F12 경계, 목표, 출력 정렬 |
 | ④ | 도구 배치 — 현장 배치 카드 | 용도 열 고정 → 주 1·예비 1·검증 1 → 3칸 → 인터페이스·예산 검증 |
-| ⑤ | 사고 도구 전경 매트릭스 | 1561개, 6층 × 6용도, 검색·필터·층 횡단 이동 |
-| ⑥ | 도구 해부 카드 라이브러리 | 229장 × 23칸 |
+| ⑤ | 사고 도구 전경 매트릭스 | 1547개, 6층 × 6용도, 검색·필터·층 횡단 이동 |
+| ⑥ | 도구 해부 카드 라이브러리 | 244장 × 23칸 |
 | ⑦ | 해부 · 표준 동작과 템플릿 | 23칸 입고 품질 점검표 |
 | ⑧ | 실행 최적화 · 충돌과 보완 지도 | 충돌 시 어느 도구가 우선인지, 어떻게 보완하는지 |
 | ⑨ | 실행 · 오류 게이트와 오중단 방지 | 04A → 수렴 게이트 C → 04B → 05 3상태 |
@@ -179,11 +180,12 @@ python scripts/lookup.py sync                                    # 마스터 수
 
 ![개요 페이지 미리보기](docs/preview-overview.png)
 
-> 유사 프로젝트와의 차이는 다섯 가지 세트: **도구 재고 × 보완 제형의 선기 메커니즘 × 게이트가 있는 실행 흐름 × 직무 경험 × 단일 파일 오프라인**.
+> L1mind는 단일 파일 오프라인 사고 실행 시스템입니다. **도구 재고 × 보완 제형의 선기 메커니즘 × 게이트가 있는 실행 흐름 × 직무 경험 × 시스템 매뉴얼**을 하나의 HTML에 담고, 읽기 전용 조회 AI Skill을 함께 제공합니다.
 
 ## 버전 기록
 
-- **v1.4.0**(2026-12-28) Skill 1.4: `lookup.py route` 한 문장 라우터 추가(대상 판정 / 티어 / 후보 풀 / 주 1·예비 1·검증 1, 영어 질문은 어휘 브리지로 대응). Skill에서 로컬 절대 경로를 전부 제거하고 동봉 `assets/` 스냅샷만 사용. 저장소를 `skills/l1mind/` 표준 구조로 옮기고 직무 서브 스킬 `l1mind-role-growth`(그로스·운영 54개) 추가. `.claude-plugin/` 매니페스트와 `docs/validation.md` 자체 점검 기록 추가. README 다국어(중국어 마스터 + EN / JA / KO / ES).
+- **v1.4.1**(2026-12-28) 카드 라이브러리 229→244: 직무 사고·구조 카드 12장(퍼널 진단 / 라이프사이클 마케팅 / 사용자 세분화 운영 / 잔존 곡선 / 손익분기 ROI / SPIN 영업법 / 고객 건강 점수 / 요구 우선순위 정렬 / S&OP 판매·운영 계획 / 실사 / 동적 가격 / 단일 매장 모델 UE) + 범용 골격 카드 4장(전환 퍼널 / 사용자 라이프사이클 / RFM 모델 / NPS 순추천지수) 추가. 오류 수정과 중복 정리: 동일 대상 이명·오명 14건 삭제, 정의 2건 통합(매트릭스 1561→1547, 범용 1340→1326, 겸층 266→264), 중복 카드 1장 삭제, 카드 8장의 참조명을 매트릭스에 맞춤. 직무 서브 스킬과 플러그인 매니페스트를 철회하고 저장소에는 단일 `l1mind` 스킬만 유지. 육단계 점검·경계·규칙은 변경 없음.
+- **v1.4.0**(2026-12-28) Skill 1.4: `lookup.py route` 한 문장 라우터 추가(대상 판정 / 티어 / 후보 풀 / 주 1·예비 1·검증 1, 영어 질문은 어휘 브리지로 대응). Skill에서 로컬 절대 경로를 전부 제거하고 동봉 `assets/` 스냅샷만 사용. 저장소를 `skills/l1mind/` 표준 구조로 이동. `docs/validation.md` 자체 점검 기록 추가. README 다국어(중국어 마스터 + EN / JA / KO / ES).
 - **v1.3.0**(2026-12-28) ⑬ 시스템 매뉴얼 추가(10개 절: 소개 / 원리 / 기능 / 흐름 / 구조 / 사용법 / 경계 / 버전 / 함정 / 노드 선택). 전체 14페이지. Skill 1.3.0. 이중 라이선스: 코드 MIT + 콘텐츠 CC BY-NC-SA 4.0.
 - **v1.2.0**(2026-12-28) 멍거 100 중 체계에 없던 36개 보충(1304→1340). 직무 경험 221개 / 57직무 / 7가족 추가(→1561). ⓪ 개요와 ⑫ 직무 지도 추가. 카드 kind를 8종으로 통일. "전체 훑기 / 배치", "예비는 검증이 아니다" 문구 보강.
 - **v1.1.0**(2026-12-27) 동물이명 중복 21개 정리. 중복 `MVP 最小可行产品` 삭제. L2 `风险转移`→`群体冒险转移`. 카드 16장에 296개 단락 태그 보충. 층 동적 생성화. 9개 티어의 공중에 뜬 도구 이름 수정. Skill 신설.
@@ -193,7 +195,7 @@ python scripts/lookup.py sync                                    # 마스터 수
 
 멘탈 모델 · 사고 모델 · 사고 도구 · 의사결정 프레임워크 · 의사결정 프로세스 · 인지 편향 · 찰리 멍거 100개 멘탈 모델 · 다원적 사고 모델 · 문제 분석 · 회고 · 오류 방지 · 체크리스트 · 직무 경험 · 전환 퍼널 · 사용자 라이프사이클 · 리텐션 곡선 · 단일 파일 · 오프라인 웹 · 네트워크 불필요 · 지식 베이스 · 세컨드 브레인 · AI Skill · WorkBuddy Skill · Claude Code Skill · Agent Skill
 
-English: mental models · thinking models · decision-making framework · cognitive bias checklist · second brain · AI agent skill · single-file HTML · offline · Munger 100 mental models · role playbooks · operations funnel · retention curve · anatomy cards
+English: mental models · thinking models · decision-making framework · cognitive bias checklist · second brain · AI agent skill · single-file HTML · offline · Munger 100 mental models · role thinking frameworks · operations funnel · retention curve · anatomy cards
 
 ## 저장소 구조
 
@@ -201,18 +203,16 @@ English: mental models · thinking models · decision-making framework · cognit
 L1mind/
 ├─ index.html                              ← 컨트롤 센터(14페이지 내장, GitHub Pages 홈, 1.3 MB 단일 파일)
 ├─ skills/
-│  ├─ l1mind/                              ← 메인 스킬
-│  │  ├─ SKILL.md                          ← 규칙 + 사용법 + 명령
-│  │  ├─ scripts/lookup.py                 ← 의존성 제로 읽기 전용 조회(route/stats/search/pool/card/versions/sync)
-│  │  └─ assets/思考执行体系·单文件总控.html   ← 컨트롤 센터 스냅샷(index.html과 동일 소스)
-│  └─ l1mind-role-growth/SKILL.md          ← 직무 서브 스킬: 그로스·운영 54개
-├─ .claude-plugin/                         ← 플러그인 매니페스트(plugin.json / marketplace.json)
+│  └─ l1mind/                              ← 스킬(단일)
+│     ├─ SKILL.md                          ← 규칙 + 사용법 + 명령
+│     ├─ scripts/lookup.py                 ← 의존성 제로 읽기 전용 조회(route/stats/search/pool/card/versions/sync)
+│     └─ assets/思考执行体系·单文件总控.html   ← 컨트롤 센터 스냅샷(index.html과 동일 소스)
 ├─ dist/
-│  └─ l1mind-skill-v1.4.0.zip              ← Skill 패키지(l1mind/ + l1mind-role-growth/), Releases에 게시
+│  └─ l1mind-skill-v1.4.1.zip              ← Skill 패키지(압축 해제 시 l1mind/ 하나), Releases에 게시
 ├─ docs/
-│  ├─ competitive-analysis.md              ← 경쟁 분석과 조사(중국어)
+│  ├─ competitive-analysis.md              ← 노출 키워드와 채널 조사(노출 최적화 전용, 비교 아님, 중국어)
 │  ├─ growth-playbook.md                   ← 노출 / SEO / 키워드 작전표(중국어)
-│  ├─ validation.md                        ← v1.4 자체 점검 기록(데이터 일관성 / route 케이스 / 알려진 한계)
+│  ├─ validation.md                        ← v1.4.1 자체 점검 기록(데이터 일관성 / route 케이스 / 알려진 한계)
 │  ├─ preview-*.png                        ← 페이지 미리보기
 │  └─ social-preview-1280x640.png          ← 소셜 미리보기
 ├─ LICENSE                                 ← 코드: MIT
@@ -227,7 +227,7 @@ L1mind/
 | 대상 | 범위 | 라이선스 |
 |---|---|---|
 | **코드** | `skills/l1mind/scripts/lookup.py`, `index.html`의 스크립트와 스타일 | [MIT](LICENSE) |
-| **콘텐츠** | 매트릭스 1561개 데이터, 229장 해부 카드, 57개 직무 경험, 시스템 매뉴얼, 페이지 문구, `skills/l1mind/SKILL.md`, `skills/l1mind-role-growth/SKILL.md`, `docs/` 문서와 미리보기 이미지 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
+| **콘텐츠** | 매트릭스 1547개 데이터, 244장 해부 카드, 57개 직무 경험, 시스템 매뉴얼, 페이지 문구, `skills/l1mind/SKILL.md`, `docs/` 문서와 미리보기 이미지 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
 
 - **무료(비상업)**: 개인 학습, 연구, 비상업적 공유와 수정 — 출처 표시, 변경 여부 명시, 파생물은 같은 라이선스로 공유.
 - **상업 라이선스 필요**: 사내 교육, 유료 강의 / 커뮤니티, 대외 서비스, SaaS 또는 상업 제품 통합 — [Issues](https://github.com/gooooddayy/L1mind/issues)에 남기거나 [@gooooddayy](https://github.com/gooooddayy)로 연락. CC 라이선스는 비독점이며 저작권자는 별도 허락할 수 있습니다.

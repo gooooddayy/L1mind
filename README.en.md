@@ -2,15 +2,15 @@
 
 **简体中文（主）** · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-**An offline single-file web app + an AI agent skill: it turns "thinking it through" into a 10-step, gate-checked process — and ships with an inventory of 1561 thinking tools.**
+**An offline single-file web app + an AI agent skill: it turns "thinking it through" into a 10-step, gate-checked process — and ships with an inventory of 1547 thinking tools.**
 
 > Tier first → define → choose flow → arm tools (1 primary + 1 backup + 1 independent verifier) → diverge → convergence gate → execute → error gate → three-layer output.  
 > It is not about maximizing analysis or using every tool — it is **thinking with boundaries**.
 
 [![GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-GitHub%20Pages-1f5fa8)](https://gooooddayy.github.io/L1mind/)
-[![Release](https://img.shields.io/badge/release-v1.4.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
+[![Release](https://img.shields.io/badge/release-v1.4.1-b0432c)](https://github.com/gooooddayy/L1mind/releases)
 
-**Download the AI skill**: [`dist/l1mind-skill-v1.4.0.zip`](dist/l1mind-skill-v1.4.0.zip)
+**Download the AI skill**: [`dist/l1mind-skill-v1.4.1.zip`](dist/l1mind-skill-v1.4.1.zip)
 
 ---
 
@@ -20,7 +20,7 @@
 - [Quick start](#quick-start)
 - [The 10-step process](#the-10-step-process)
 - [Nine tiers V1–V9](#nine-tiers-v1v9)
-- [The 1561-tool matrix](#the-1561-tool-matrix)
+- [The 1547-tool matrix](#the-1547-tool-matrix)
 - [Arming tools: 1 primary, 1 backup, 1 verifier](#arming-tools-1-primary-1-backup-1-verifier)
 - [Role experience map](#role-experience-map)
 - [AI skill](#ai-skill)
@@ -50,7 +50,7 @@
 
 ```bash
 # 1) Download and unzip
-#    dist/l1mind-skill-v1.4.0.zip  → yields l1mind/ (main skill) and l1mind-role-growth/ (optional role pack)
+#    dist/l1mind-skill-v1.4.1.zip  → yields l1mind/ (a single skill; l1mind/ is the only top-level folder in the zip)
 # 2) Put it in your skills directory (Windows)
 #    C:\Users\<user>\.workbuddy\skills\l1mind\
 #    Expected inside: SKILL.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (plus LICENSE and LICENSE-CONTENT)
@@ -98,22 +98,22 @@ Once installed, just ask: 「帮我按 L1 的流程分析一下该不该换工�
 | V8 | Standard operating procedure | Throughput, cost and consistency | High-frequency repetition, needs consistency |
 | V9 | Review and calibration | Learning and calibration | Post-mortems, recalibrating judgement |
 
-## The 1561-tool matrix
+## The 1547-tool matrix
 
 **Rows are the abstraction-and-cost scale; columns are the function; domain is only a provenance index.**
 
 | Layer | Name | Question it answers | Entries |
 |---|---|---|---|
-| L1 | Meta layer · paradigms | Why believe it | 124 |
-| L2 | Judgement layer · mental models | How to think | 326 |
-| L3 | Structure layer · frameworks | How to lay it out | 322 |
-| L4 | Process layer · methods | In what order | 318 |
-| L5 | Formula layer · models | What can be computed | 316 |
-| L6 | Action layer · checklists and moves | What to do now | 155 |
+| L1 | Meta layer · paradigms | Why believe it | 123 |
+| L2 | Judgement layer · mental models | How to think | 323 |
+| L3 | Structure layer · frameworks | How to lay it out | 320 |
+| L4 | Process layer · methods | In what order | 316 |
+| L5 | Formula layer · models | What can be computed | 311 |
+| L6 | Action layer · checklists and moves | What to do now | 154 |
 
-- Six use columns across: `explain / decompose / generate / choose / prevent-error / warn`; one tool can hold several columns; **266 entries** also hang on another layer (`x`).
-- **1561 entries** = 1340 general tools / models + 221 role plays.
-- **229 anatomy cards** with 23 fields each: premises, boundaries, failure conditions, semantics / corollaries / implicit assumptions / value implications, cost, verification criteria — zero discrepancy with the matrix on layer / use columns / domain / cross-layer.
+- Six use columns across: `explain / decompose / generate / choose / prevent-error / warn`; one tool can hold several columns; **264 entries** also hang on another layer (`x`).
+- **1547 entries** = 1326 general tools / models + 221 role-experience entries.
+- **244 anatomy cards** (12 role thinking-and-architecture cards + 4 general backbone cards) with 23 fields each: premises, boundaries, failure conditions, semantics / corollaries / implicit assumptions / value implications, cost, verification criteria — zero discrepancy with the matrix on layer / use columns / domain / cross-layer.
 - Card kinds use exactly **8 canonical values**: conceptual metaphor / mental model / analytical framework / methodology / decision framework / checklist / formal model / meta-layer paradigm (umbrella term).
 
 ## Arming tools: 1 primary, 1 backup, 1 verifier
@@ -125,7 +125,7 @@ Once installed, just ask: 「帮我按 L1 的流程分析一下该不该换工�
 
 ## Role experience map
 
-**57 roles · 7 families · 221 role plays**, all entering the matrix under the usual tool fields (name / layer / use columns / domain / one-line summary) with a `岗位·` domain prefix; the role-map page adds a second view.
+**57 roles · 7 families · 221 role-experience entries**, all entering the matrix under the usual tool fields (name / layer / use columns / domain / one-line summary) with a `岗位·` domain prefix; the role-map page adds a second view.
 
 | Family | Entries | Representative roles |
 |---|---|---|
@@ -139,6 +139,7 @@ Once installed, just ask: 「帮我按 L1 的流程分析一下该不该换工�
 
 > Core lens: **many roles practise the same craft — one leaning toward conversion, one toward retention, one toward efficiency, one toward risk control.**  
 > E.g. an ops conversion funnel = a sales pipeline = a recruiting funnel; private-domain lifecycle marketing = customer-success renewals = a store's repurchase recall.
+> These role entries are about ways of thinking and structuring work (where a role sits in the chain, the key variables, the order of trade-offs), not role-specific scripts; 12 of them are now 23-field anatomy cards (漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE), joined by 4 general backbone cards (转化漏斗 / 用户生命周期 / RFM 模型 / NPS 净推荐值).
 
 ## AI skill
 
@@ -146,7 +147,7 @@ The `l1mind` skill = `SKILL.md` (operating rules and usage) + `scripts/lookup.py
 
 ```bash
 python scripts/lookup.py route "该不该换工作"                     # one-sentence router: in scope? tier? candidate pool + 1+1+1
-python scripts/lookup.py stats                                  # 1561 / 266 / 132 / 229 + 6×6 + kind distribution
+python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 + 6×6 + kind distribution
 python scripts/lookup.py search 漏斗 --d 岗位 --limit 20         # search matrix + cards (★ = has an anatomy card)
 python scripts/lookup.py pool --f 2 --l 4                        # cross-row candidate pool after locking the use column
 python scripts/lookup.py card "MVP 最小化可执行"                  # full 23-field card; without a card: matrix entry + six-step check prompt
@@ -167,8 +168,8 @@ python scripts/lookup.py sync                                    # refresh the a
 | ② | Framing · flow selection — two front gates | 01 seven-field framing → 01.5 → 02 flow selection |
 | ③ | 01.5 mandate sheet | F01–F12 boundaries, goals, output alignment |
 | ④ | Arming tools — on-site arming card | Lock use column → 1 primary, 1 backup, 1 verifier → three slots → interface and budget check |
-| ⑤ | Thinking-tool matrix | 1561 entries, 6 layers × 6 uses, search, filter, cross-row jumps |
-| ⑥ | Anatomy card library | 229 cards × 23 fields |
+| ⑤ | Thinking-tool matrix | 1547 entries, 6 layers × 6 uses, search, filter, cross-row jumps |
+| ⑥ | Anatomy card library | 244 cards × 23 fields |
 | ⑦ | Anatomy · standard moves and template | The 23-field intake QA form |
 | ⑧ | Execution optimization · conflict and complement map | Which tool wins a conflict, how tools complement |
 | ⑨ | Execution · error gate and anti-truncation | 04A → gate C → 04B → 05 three states |
@@ -179,19 +180,20 @@ python scripts/lookup.py sync                                    # refresh the a
 
 ![Overview page preview](docs/preview-overview.png)
 
-> Against comparable projects, L1mind's difference is the five-piece set: **a tool inventory × a complementary-checks arming mechanism × a gated execution flow × role experience × single-file offline**.
+> L1mind is a single-file, offline thinking-and-execution system: **a tool inventory × a complementary-checks arming mechanism × a gated execution flow × role experience × a system manual** in one HTML file, plus a read-only AI skill.
 
 ## Version history
 
-- **v1.4.0** (2026-12-28) Skill 1.4: new `lookup.py route` one-sentence router (in scope / tier / candidate pool / 1 primary + 1 backup + 1 verifier, English questions bridged); all machine-specific paths removed from the skill — it reads only the bundled `assets/` snapshot; repository moved to the standard `skills/l1mind/` layout plus a role sub-skill `l1mind-role-growth` (54 growth-operations plays); `.claude-plugin/` manifests and `docs/validation.md` self-check record; multi-language README (Chinese master + EN / JA / KO / ES).
+- **v1.4.1** (2026-12-28) Card library 229 → 244: added 12 role thinking-and-architecture cards (漏斗诊断 / 生命周期营销 / 用户分层运营 / 留存曲线 / 保本 ROI / SPIN 销售法 / 客户健康分 / 需求优先级排序 / S&OP 产销协同 / 尽职调查 / 动态定价 / 单店模型 UE) + 4 general backbone cards (转化漏斗 / 用户生命周期 / RFM 模型 / NPS 净推荐值); corrections and dedupe: removed 14 duplicate or misnamed entries, merged 2 definitions (matrix 1561 → 1547, general 1340 → 1326, cross-layer 266 → 264), removed 1 duplicate card, aligned tool names quoted in 8 cards with the matrix; reverted the role sub-skill and plugin manifests — the repo keeps a single `l1mind` skill; the six-step check, boundaries and rules are unchanged.
+- **v1.4.0** (2026-12-28) Skill 1.4: new `lookup.py route` one-sentence router (in scope / tier / candidate pool / 1 primary + 1 backup + 1 verifier, English questions bridged); all machine-specific paths removed from the skill — it reads only the bundled `assets/` snapshot; repository moved to the standard `skills/l1mind/` layout; added `docs/validation.md` self-check record; multi-language README (Chinese master + EN / JA / KO / ES).
 - **v1.3.0** (2026-12-28) Added page ⑬ system manual (10 sections: intro / principles / features / flow / structure / usage / boundaries / versions / pitfalls / node trade-offs); 14 pages; skill 1.3.0; dual licensing: code MIT + content CC BY-NC-SA 4.0.
-- **v1.2.0** (2026-12-28) Added 36 Munger-100 models that had no counterpart (1304 → 1340); added 221 role plays / 57 roles / 7 families (→ 1561); added pages ⓪ overview and ⑫ role map; card kinds unified to 8; clarified "scan fully / arm" and "a backup is not a verifier".
+- **v1.2.0** (2026-12-28) Added 36 Munger-100 models that had no counterpart (1304 → 1340); added 221 role-experience entries / 57 roles / 7 families (→ 1561); added pages ⓪ overview and ⑫ role map; card kinds unified to 8; clarified "scan fully / arm" and "a backup is not a verifier".
 - **v1.1.0** (2026-12-27) Removed 21 duplicate aliases; removed the duplicate `MVP 最小可行产品`; L2 `风险转移` → `群体冒险转移`; added tagged segments to 16 cards (296 paragraphs); dynamic layer generation; fixed dangling tool names in the nine tiers; introduced the skill.
 - **v1.0.0** (2026-12-26) Merged 11 pages without loss into the single-file control center (matrix 1326 / cards 230 / rule center).
 
 ## Keywords
 
-mental models · thinking models · thinking toolkit · decision-making framework · decision journal · cognitive bias checklist · problem-solving framework · second brain · personal knowledge base · AI agent skill · WorkBuddy skill · Claude Code skill · single-file HTML · offline · no dependencies · Chinese · Munger 100 mental models · role playbooks · operations funnel · retention curve · anatomy cards · pre-mortem · 1 primary 1 backup 1 verifier
+mental models · thinking models · thinking toolkit · decision-making framework · decision journal · cognitive bias checklist · problem-solving framework · second brain · personal knowledge base · AI agent skill · WorkBuddy skill · Claude Code skill · single-file HTML · offline · no dependencies · Chinese · Munger 100 mental models · role thinking frameworks · operations funnel · retention curve · anatomy cards · pre-mortem · 1 primary 1 backup 1 verifier
 
 中文：思维模型 · 思考工具 · 决策框架 · 决策流程 · 认知偏差 · 查理芒格 100 个思维模型 · 多元思维模型 · 问题分析 · 复盘 · 防错 · 校验清单 · 岗位经验 · 转化漏斗 · 用户生命周期 · 留存曲线 · 单文件 · 离线网页 · 不联网 · 知识库 · 第二大脑 · AI Skill · WorkBuddy Skill · Claude Code Skill · Agent Skill
 
@@ -201,18 +203,16 @@ mental models · thinking models · thinking toolkit · decision-making framewor
 L1mind/
 ├─ index.html                              ← control center (14 pages embedded, GitHub Pages home, 1.3 MB single file)
 ├─ skills/
-│  ├─ l1mind/                              ← main skill
-│  │  ├─ SKILL.md                          ← how to operate (rules + usage + commands)
-│  │  ├─ scripts/lookup.py                 ← zero-dependency read-only lookup (route/stats/search/pool/card/versions/sync)
-│  │  └─ assets/思考执行体系·单文件总控.html   ← snapshot of the control center (same origin as index.html)
-│  └─ l1mind-role-growth/SKILL.md          ← role sub-skill: 54 growth-operations plays
-├─ .claude-plugin/                         ← plugin manifests (plugin.json / marketplace.json)
+│  └─ l1mind/                              ← the skill (single)
+│     ├─ SKILL.md                          ← how to operate (rules + usage + commands)
+│     ├─ scripts/lookup.py                 ← zero-dependency read-only lookup (route/stats/search/pool/card/versions/sync)
+│     └─ assets/思考执行体系·单文件总控.html   ← snapshot of the control center (same origin as index.html)
 ├─ dist/
-│  └─ l1mind-skill-v1.4.0.zip              ← skill package (unzips to l1mind/ + l1mind-role-growth/), published on Releases
+│  └─ l1mind-skill-v1.4.1.zip              ← skill package (unzips to a single l1mind/), published on Releases
 ├─ docs/
-│  ├─ competitive-analysis.md              ← competitor survey and analysis (Chinese)
+│  ├─ competitive-analysis.md              ← exposure keyword and channel survey (visibility only — no benchmarking, Chinese)
 │  ├─ growth-playbook.md                   ← exposure / SEO / keyword playbook (Chinese)
-│  ├─ validation.md                        ← v1.4 self-check record (data consistency / route cases / known limits)
+│  ├─ validation.md                        ← v1.4.1 self-check record (data consistency / route cases / known limits)
 │  ├─ preview-*.png                        ← page previews
 │  └─ social-preview-1280x640.png          ← social preview
 ├─ LICENSE                                 ← code: MIT
@@ -227,7 +227,7 @@ L1mind/
 | Part | Covered | License |
 |---|---|---|
 | **Code** | `skills/l1mind/scripts/lookup.py`, scripts and styles in `index.html` | [MIT](LICENSE) |
-| **Content** | the 1561-entry matrix data, 229 anatomy cards, 57-role experience, system manual, page copy, `skills/l1mind/SKILL.md`, `skills/l1mind-role-growth/SKILL.md`, `docs/` and preview images | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
+| **Content** | the 1547-entry matrix data, 244 anatomy cards, 57-role experience, system manual, page copy, `skills/l1mind/SKILL.md`, `docs/` and preview images | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
 
 - **Free (non-commercial)**: personal study, research, non-commercial sharing and modification — attribution, indicate changes, share derivatives under the same license.
 - **Commercial license required**: corporate training, paid courses / communities, client services, SaaS or commercial product integration — open an [issue](https://github.com/gooooddayy/L1mind/issues) or reach [@gooooddayy](https://github.com/gooooddayy). The CC license is non-exclusive; the copyright holder may license separately.
