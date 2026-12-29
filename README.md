@@ -1,11 +1,10 @@
-# L1 思考执行体系 · L1mind
+# L1mind · L1 思考执行体系
 
-**一个不联网的单文件网页 + 一个 AI Agent Skill：把「想清楚」拆成 10 步可验收的流程，并自带 1547 件思考工具库存。**
+**一个 AI Agent Skill：把「想清楚」拆成 10 步可验收的流程，并自带 1547 件思考工具库存。**
 
 > 先定档 → 再定性 → 选流程 → 配工具（1 主 1 备 1 验）→ 发散 → 收敛门 → 执行 → 防错门 → 三层输出。  
 > 不是把分析做满、把工具用全，而是**有边界地辅助思考**。
 
-[![GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-GitHub%20Pages-1f5fa8)](https://gooooddayy.github.io/L1mind/)
 [![Release](https://img.shields.io/badge/release-v1.0.0-b0432c)](https://github.com/gooooddayy/L1mind/releases)
 
 **语言**：简体中文（主）· [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)  
@@ -226,9 +225,6 @@ L1mind/
 
 **L1mind — an offline, single-file "Thinking-Execution System" + an AI agent skill that turns "thinking it through" into a 10-step, gate-checked process.**
 
-It ships in two forms:
-
-- **`index.html`** — a 14-page, zero-dependency, single-file web app (~1.4 MB, opens straight in a browser, no network needed; rules are stored in your own browser).
 - **`l1mind` skill** — a folder with `SKILL.md`, a zero-dependency lookup CLI (`scripts/lookup.py`) and a snapshot of the web app. Unzip [`dist/l1mind-skill-v1.0.0.zip`](dist/l1mind-skill-v1.0.0.zip) into your agent's skills directory (e.g. `~/.workbuddy/skills/l1mind/`) and restart.
 
 **The 10-step process**
