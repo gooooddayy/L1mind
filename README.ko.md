@@ -24,7 +24,6 @@
 - [직무 경험 지도](#직무-경험-지도)
 - [AI Skill](#ai-skill)
 - [14페이지 컨트롤 센터](#14페이지-컨트롤-센터)
-- [버전 기록](#버전-기록)
 - [키워드](#키워드)
 - [저장소 구조](#저장소-구조)
 - [라이선스](#라이선스)
@@ -52,7 +51,7 @@
  #    dist/l1mind-skill-v1.0.0.zip  → l1mind/ 폴더가 풀립니다
 # 2) 스킬 디렉터리에 배치(Windows)
 #    C:\Users\<사용자명>\.workbuddy\skills\l1mind\
-#    구성: SKILL.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (LICENSE·LICENSE-CONTENT 포함)
+#    구성: SKILL.md, AUDIT.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (LICENSE·LICENSE-CONTENT 포함)
 # 3) WorkBuddy 재시작 → 스킬 목록에 "L1思考执行体系（l1mind）" 표시
 # 4) 검증(선택)
 python scripts/lookup.py stats
@@ -141,7 +140,7 @@ python scripts/lookup.py stats
 
 ## AI Skill
 
-`l1mind` Skill = `SKILL.md`(규칙과 사용법) + `scripts/lookup.py`(의존성 제로 읽기 전용 조회) + `assets/`(컨트롤 센터 스냅샷, 폴백 데이터 소스).
+`l1mind` Skill = `SKILL.md`(규칙과 사용법) + `AUDIT.md`(감사 세칙: 양측 체크리스트·출구 검증) + `scripts/lookup.py`(의존성 제로 읽기 전용 조회) + `assets/`(컨트롤 센터 스냅샷, 폴백 데이터 소스).
 
 ```bash
 python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 + 6×6 + kind 분포
@@ -178,10 +177,6 @@ python scripts/lookup.py sync                                    # 마스터 수
 
 > L1mind는 단일 파일 오프라인 사고 실행 시스템입니다. **도구 재고 × 보완 제형의 선기 메커니즘 × 게이트가 있는 실행 흐름 × 직무 경험 × 시스템 매뉴얼**을 하나의 HTML에 담고, 읽기 전용 조회 AI Skill을 함께 제공합니다.
 
-## 버전 기록
-
-- **v1.0.0**(2026-12-29) 정식 버전: 매트릭스 1547개(범용 도구·모델 1326개 + 직무 경험 221개), 카드 라이브러리 244장(직무 사고·구조 카드 12장 + 범용 골격 카드 4장 포함), 컨트롤 센터 14페이지(⓪–⑬), 단일 `l1mind` Skill(`skill/`: `SKILL.md`·`scripts/lookup.py`·`assets/` 스냅샷), 다국어 README(중국어 마스터 + EN / JA / KO / ES), 이중 라이선스(코드 MIT + 콘텐츠 CC BY-NC-SA 4.0).
-
 ## 키워드
 
 멘탈 모델 · 사고 모델 · 사고 도구 · 의사결정 프레임워크 · 의사결정 프로세스 · 인지 편향 · 찰리 멍거 100개 멘탈 모델 · 다원적 사고 모델 · 문제 분석 · 회고 · 오류 방지 · 체크리스트 · 직무 경험 · 전환 퍼널 · 사용자 라이프사이클 · 리텐션 곡선 · 단일 파일 · 오프라인 웹 · 네트워크 불필요 · 지식 베이스 · 세컨드 브레인 · AI Skill · WorkBuddy Skill · Claude Code Skill · Agent Skill
@@ -195,6 +190,7 @@ L1mind/
 ├─ index.html                              ← 컨트롤 센터(14페이지 내장, GitHub Pages 홈, 1.4 MB 단일 파일)
 ├─ skill/
 │  ├─ SKILL.md                             ← 규칙 + 사용법 + 명령
+│  ├─ AUDIT.md                             ← 감사 세칙(양측 체크리스트·출구 검증, 실행 흐름에선 읽지 않음)
 │  ├─ scripts/lookup.py                    ← 의존성 제로 읽기 전용 조회(stats/search/pool/card/versions/sync)
 │  └─ assets/思考执行体系·单文件总控.html      ← 컨트롤 센터 스냅샷(index.html과 동일 소스)
 ├─ dist/
@@ -206,6 +202,8 @@ L1mind/
 ├─ LICENSE-CONTENT                         ← 콘텐츠: CC BY-NC-SA 4.0
 ├─ README.md                               ← 중국어 마스터
 ├─ README.en.md · README.ja.md · README.ko.md · README.es.md
+├─ .nojekyll                               ← GitHub Pages 그대로 서빙(Jekyll 빌드 생략)
+├─ .gitignore                              ← .DS_Store / Thumbs.db / *.miora / __pycache__ 무시
 └─ 思考执行体系·单文件总控.html              ← index.html과 동일 MD5 복사본
 ```
 

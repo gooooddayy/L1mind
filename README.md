@@ -50,7 +50,7 @@
 #    dist/l1mind-skill-v1.0.0.zip  → 解压后得到 l1mind/ 文件夹
 # 2) 放到技能目录（Windows）
 #    C:\Users\<用户名>\.workbuddy\skills\l1mind\
-#    目录内应有：SKILL.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html（另含 LICENSE、LICENSE-CONTENT 两份协议）
+#    目录内应有：SKILL.md、AUDIT.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html（另含 LICENSE、LICENSE-CONTENT 两份协议）
 # 3) 重启 WorkBuddy，技能列表出现「L1思考执行体系（l1mind）」
 # 4) 验证（可选）
 python scripts/lookup.py stats
@@ -139,7 +139,7 @@ python scripts/lookup.py stats
 
 ## AI Skill：装进 WorkBuddy / Agent 就能查
 
-`l1mind` Skill = `SKILL.md`（口径与用法）+ `scripts/lookup.py`（零依赖只读查询）+ `assets/`（总控快照，兜底数据源）。
+`l1mind` Skill = `SKILL.md`（口径与用法）+ `AUDIT.md`（审计细则：双侧清单、出口核）+ `scripts/lookup.py`（零依赖只读查询）+ `assets/`（总控快照，兜底数据源）。
 
 ```bash
 python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 + 6×6 + kind 分布
@@ -187,18 +187,22 @@ python scripts/lookup.py sync                                    # 主文件改�
 ```
 L1mind/
 ├─ index.html                              ← 总控网页（14 页内嵌，GitHub Pages 首页，1.4 MB 单文件）
+├─ 思考执行体系·单文件总控.html              ← 总控副本（与 index.html 同 MD5；改完三处同步）
 ├─ skill/
 │  ├─ SKILL.md                             ← Skill 说明书（口径 + 用法 + 命令）
+│  ├─ AUDIT.md                             ← 审计细则（双侧清单、出口核；执行链路不读）
 │  ├─ scripts/lookup.py                    ← 零依赖只读查询（stats/search/pool/card/versions/sync）
 │  └─ assets/思考执行体系·单文件总控.html      ← 总控快照（与 index.html 同源）
 ├─ dist/
 │  └─ l1mind-skill-v1.0.0.zip              ← Skill 打包（解压得到 l1mind/ 文件夹），已在 Release 发布
 ├─ docs/
-│  ├─ preview-*.png                        ← 页面预览图
+│  ├─ preview-*.png                        ← 页面预览图（overview / manual / rolemap）
 │  └─ social-preview-1280x640.png          ← 仓库分享封面（Social preview）
 ├─ LICENSE                                 ← 代码协议：MIT
 ├─ LICENSE-CONTENT                         ← 内容协议：CC BY-NC-SA 4.0
-└─ README.md
+├─ README.md · README.en.md · README.ja.md · README.ko.md · README.es.md
+├─ .nojekyll                               ← GitHub Pages 直出（跳过 Jekyll 构建）
+└─ .gitignore                              ← 忽略 .DS_Store / Thumbs.db / *.miora / __pycache__
 ```
 
 ## 授权 License

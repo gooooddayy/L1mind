@@ -24,7 +24,6 @@
 - [Role experience map](#role-experience-map)
 - [AI skill](#ai-skill)
 - [The 14-page control center](#the-14-page-control-center)
-- [Version history](#version-history)
 - [Keywords](#keywords)
 - [Repository layout](#repository-layout)
 - [License](#license)
@@ -52,7 +51,7 @@
  #    dist/l1mind-skill-v1.0.0.zip  → yields l1mind/ folder
 # 2) Put it in your skills directory (Windows)
 #    C:\Users\<user>\.workbuddy\skills\l1mind\
-#    Expected inside: SKILL.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (plus LICENSE and LICENSE-CONTENT)
+#    Expected inside: SKILL.md, AUDIT.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (plus LICENSE and LICENSE-CONTENT)
 # 3) Restart WorkBuddy — "L1思考执行体系（l1mind）" appears in the skill list
 # 4) Verify (optional)
 python scripts/lookup.py stats
@@ -141,7 +140,7 @@ Once installed, just ask: 「帮我按 L1 的流程分析一下该不该换工�
 
 ## AI skill
 
-The `l1mind` skill = `SKILL.md` (operating rules and usage) + `scripts/lookup.py` (zero-dependency, read-only lookup) + `assets/` (snapshot of the control center; fallback data source).
+The `l1mind` skill = `SKILL.md` (operating rules and usage) + `AUDIT.md` (audit criteria: two-sided checklist and exit checks) + `scripts/lookup.py` (zero-dependency, read-only lookup) + `assets/` (snapshot of the control center; fallback data source).
 
 ```bash
 python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 + 6×6 + kind distribution
@@ -178,10 +177,6 @@ python scripts/lookup.py sync                                    # refresh the a
 
 > L1mind is a single-file, offline thinking-and-execution system: **a tool inventory × a complementary-checks arming mechanism × a gated execution flow × role experience × a system manual** in one HTML file, plus a read-only AI skill.
 
-## Version history
-
-- **v1.0.0** (2026-12-29) Official release: 1547 matrix entries (1326 general tools / models + 221 role-experience entries), 244 anatomy cards (incl. 12 role thinking-and-architecture cards + 4 general backbone cards); 14-page control center (⓪–⑬); a single `l1mind` skill (`skill/` with `SKILL.md`, `scripts/lookup.py` and the `assets/` snapshot); multilingual README (Chinese master + EN / JA / KO / ES); dual license: code MIT + content CC BY-NC-SA 4.0.
-
 ## Keywords
 
 mental models · thinking models · thinking toolkit · decision-making framework · decision journal · cognitive bias checklist · problem-solving framework · second brain · personal knowledge base · AI agent skill · WorkBuddy skill · Claude Code skill · single-file HTML · offline · no dependencies · Chinese · Munger 100 mental models · role thinking frameworks · operations funnel · retention curve · anatomy cards · pre-mortem · 1 primary 1 backup 1 verifier
@@ -195,6 +190,7 @@ L1mind/
 ├─ index.html                              ← control center (14 pages embedded, GitHub Pages home, 1.4 MB single file)
 ├─ skill/
 │  ├─ SKILL.md                             ← how to operate (rules + usage + commands)
+│  ├─ AUDIT.md                             ← audit criteria (two-sided checklist, exit checks; not read during the flow)
 │  ├─ scripts/lookup.py                    ← zero-dependency read-only lookup (stats/search/pool/card/versions/sync)
 │  └─ assets/思考执行体系·单文件总控.html      ← snapshot of the control center (same origin as index.html)
 ├─ dist/
@@ -206,6 +202,8 @@ L1mind/
 ├─ LICENSE-CONTENT                         ← content: CC BY-NC-SA 4.0
 ├─ README.md                               ← Chinese master
 ├─ README.en.md · README.ja.md · README.ko.md · README.es.md
+├─ .nojekyll                               ← GitHub Pages serves files as-is (no Jekyll build)
+├─ .gitignore                              ← ignores .DS_Store / Thumbs.db / *.miora / __pycache__
 └─ 思考执行体系·单文件总控.html              ← identical copy of the control center (same MD5 as index.html)
 ```
 

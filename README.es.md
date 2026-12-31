@@ -24,7 +24,6 @@
 - [Mapa de experiencia por rol](#mapa-de-experiencia-por-rol)
 - [Skill de IA](#skill-de-ia)
 - [El centro de control de 14 páginas](#el-centro-de-control-de-14-páginas)
-- [Historial de versiones](#historial-de-versiones)
 - [Palabras clave](#palabras-clave)
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Licencia](#licencia)
@@ -52,7 +51,7 @@
  #    dist/l1mind-skill-v1.0.0.zip  → se descomprime en la carpeta l1mind/
 # 2) Copiar al directorio de skills (Windows)
 #    C:\Users\<usuario>\.workbuddy\skills\l1mind\
-#    Debe contener: SKILL.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (más LICENSE y LICENSE-CONTENT)
+#    Debe contener: SKILL.md, AUDIT.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (más LICENSE y LICENSE-CONTENT)
 # 3) Reiniciar WorkBuddy — «L1思考执行体系（l1mind）» aparece en la lista de skills
 # 4) Verificar (opcional)
 python scripts/lookup.py stats
@@ -141,7 +140,7 @@ Una vez instalado, basta preguntar: 「帮我按 L1 的流程分析一下该不�
 
 ## Skill de IA
 
-El skill `l1mind` = `SKILL.md` (reglas de operación y uso) + `scripts/lookup.py` (consulta de solo lectura, sin dependencias) + `assets/` (instantánea del centro de control; fuente de datos de respaldo).
+El skill `l1mind` = `SKILL.md` (reglas de operación y uso) + `AUDIT.md` (criterios de auditoría: lista bilateral y controles de salida) + `scripts/lookup.py` (consulta de solo lectura, sin dependencias) + `assets/` (instantánea del centro de control; fuente de datos de respaldo).
 
 ```bash
 python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 + 6×6 + distribución de kind
@@ -178,10 +177,6 @@ python scripts/lookup.py sync                                    # refrescar la 
 
 > L1mind es un sistema de pensamiento y ejecución en un solo archivo y sin conexión: **inventario de herramientas × mecanismo de armado con contrapesos complementarios × flujo de ejecución con puertas × experiencia por rol × manual del sistema** en un solo HTML, más un skill de IA de consulta en solo lectura.
 
-## Historial de versiones
-
-- **v1.0.0** (2026-12-29) Versión oficial: 1547 entradas en la matriz (1326 herramientas / modelos generales + 221 entradas de experiencia por rol), 244 tarjetas de anatomía (incl. 12 tarjetas de pensamiento y arquitectura por rol + 4 tarjetas troncales generales); centro de control de 14 páginas (⓪–⑬); un único skill `l1mind` (`skill/` con `SKILL.md`, `scripts/lookup.py` y la instantánea `assets/`); README multilingüe (maestro en chino + EN / JA / KO / ES); licencia dual: código MIT + contenido CC BY-NC-SA 4.0.
-
 ## Palabras clave
 
 modelos mentales · modelos de pensamiento · herramientas de pensamiento · marco de toma de decisiones · proceso de decisión · sesgo cognitivo · 100 modelos mentales de Charlie Munger · modelos mentales múltiples · análisis de problemas · retrospectiva · prevención de errores · lista de verificación · experiencia por rol · embudo de conversión · ciclo de vida del usuario · curva de retención · archivo único · web sin conexión · sin red · base de conocimiento · segundo cerebro · skill de IA · WorkBuddy Skill · Claude Code Skill · Agent Skill
@@ -197,6 +192,7 @@ L1mind/
 ├─ index.html                              ← centro de control (14 páginas embebidas, inicio de GitHub Pages, 1.4 MB en un archivo)
 ├─ skill/
 │  ├─ SKILL.md                             ← reglas + uso + comandos
+│  ├─ AUDIT.md                             ← criterios de auditoría (lista bilateral, controles de salida; no se lee en el flujo)
 │  ├─ scripts/lookup.py                    ← consulta de solo lectura sin dependencias (stats/search/pool/card/versions/sync)
 │  └─ assets/思考执行体系·单文件总控.html      ← instantánea del centro de control (mismo origen que index.html)
 ├─ dist/
@@ -208,6 +204,8 @@ L1mind/
 ├─ LICENSE-CONTENT                         ← contenido: CC BY-NC-SA 4.0
 ├─ README.md                               ← maestro en chino
 ├─ README.en.md · README.ja.md · README.ko.md · README.es.md
+├─ .nojekyll                               ← GitHub Pages sirve tal cual (sin build de Jekyll)
+├─ .gitignore                              ← ignora .DS_Store / Thumbs.db / *.miora / __pycache__
 └─ 思考执行体系·单文件总控.html              ← copia idéntica del centro de control (mismo MD5 que index.html)
 ```
 

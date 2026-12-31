@@ -24,7 +24,6 @@
 - [職種経験マップ](#職種経験マップ)
 - [AI Skill](#ai-skill)
 - [14 ページのコントロールセンター](#14-ページのコントロールセンター)
-- [バージョン履歴](#バージョン履歴)
 - [キーワード](#キーワード)
 - [リポジトリ構成](#リポジトリ構成)
 - [ライセンス](#ライセンス)
@@ -52,7 +51,7 @@
  #    dist/l1mind-skill-v1.0.0.zip  → l1mind/ フォルダーが展開されます
 # 2) スキルディレクトリへ配置（Windows）
 #    C:\Users\<ユーザー名>\.workbuddy\skills\l1mind\
-#    中身：SKILL.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html（LICENSE・LICENSE-CONTENT も同梱）
+#    中身：SKILL.md、AUDIT.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html（LICENSE・LICENSE-CONTENT も同梱）
 # 3) WorkBuddy を再起動するとスキル一覧に「L1思考执行体系（l1mind）」が現れます
 # 4) 動作確認（任意）
 python scripts/lookup.py stats
@@ -141,7 +140,7 @@ python scripts/lookup.py stats
 
 ## AI Skill
 
-`l1mind` Skill ＝ `SKILL.md`（ルールと使い方）＋ `scripts/lookup.py`（依存ゼロ・読み取り専用の検索）＋ `assets/`（コントロールセンターのスナップショット、フォールバックのデータ源）。
+`l1mind` Skill ＝ `SKILL.md`（ルールと使い方）＋ `AUDIT.md`（監査細則：双方チェックリストと出口検証）＋ `scripts/lookup.py`（依存ゼロ・読み取り専用の検索）＋ `assets/`（コントロールセンターのスナップショット、フォールバックのデータ源）。
 
 ```bash
 python scripts/lookup.py stats                                  # 1547 / 264 / 132 / 244 ＋ 6×6 ＋ kind 分布
@@ -178,10 +177,6 @@ python scripts/lookup.py sync                                    # マスター�
 
 > L1mind は単一ファイル・オフラインの思考実行システムです。**ツール在庫 × 補完制衡の選器メカニズム × ゲート付き実行フロー × 職種経験 × システムマニュアル**を 1 つの HTML にまとめ、読み取り専用の AI Skill を添えています。
 
-## バージョン履歴
-
-- **v1.0.0**（2026-12-29）正式版：マトリクス 1547 件（汎用ツール／モデル 1326 件＋職種経験 221 件）、カードライブラリ 244 枚（職種の思考と構造カード 12 枚＋汎用骨格カード 4 枚を含む）、コントロールセンター 14 ページ（⓪–⑬）、単一の `l1mind` Skill（`skill/`：`SKILL.md`・`scripts/lookup.py`・`assets/` スナップショット）、多言語 README（中文主＋EN／JA／KO／ES）、デュアルライセンス（コード MIT＋コンテンツ CC BY-NC-SA 4.0）。
-
 ## キーワード
 
 メンタルモデル · 思考モデル · 思考ツール · 意思決定フレームワーク · 意思決定プロセス · 認知バイアス · チャーリー・マンガー 100 のメンタルモデル · 多元思考モデル · 問題分析 · 振り返り · エラー防止 · チェックリスト · 職種経験 · コンバージョンファネル · ユーザーライフサイクル · リテンションカーブ · 単一ファイル · オフライン Web · ネット不要 · ナレッジベース · セカンドブレイン · AI Skill · WorkBuddy Skill · Claude Code Skill · Agent Skill
@@ -195,6 +190,7 @@ L1mind/
 ├─ index.html                              ← コントロールセンター（14 ページ内蔵、GitHub Pages のトップ、1.4 MB 単一ファイル）
 ├─ skill/
 │  ├─ SKILL.md                             ← ルール＋使い方＋コマンド
+│  ├─ AUDIT.md                             ← 監査細則（双方チェックリスト・出口検証。実行フローでは読まない）
 │  ├─ scripts/lookup.py                    ← 依存ゼロの読み取り専用検索（stats/search/pool/card/versions/sync）
 │  └─ assets/思考执行体系·单文件总控.html      ← コントロールセンターのスナップショット（index.html と同源）
 ├─ dist/
@@ -206,6 +202,8 @@ L1mind/
 ├─ LICENSE-CONTENT                         ← コンテンツ：CC BY-NC-SA 4.0
 ├─ README.md                               ← 中国語マスター
 ├─ README.en.md · README.ja.md · README.ko.md · README.es.md
+├─ .nojekyll                               ← GitHub Pages をそのまま配信（Jekyll ビルドなし）
+├─ .gitignore                              ← .DS_Store / Thumbs.db / *.miora / __pycache__ を無視
 └─ 思考执行体系·单文件总控.html              ← index.html と同一 MD5 のコピー
 ```
 
