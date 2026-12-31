@@ -23,7 +23,6 @@
 - [岗位经验地图：57 个岗位 × 7 大族](#岗位经验地图)
 - [AI Skill：装进 WorkBuddy / Agent 就能查](#ai-skill装进-workbuddy--agent-就能查)
 - [14 页总控一览](#14-页总控一览)
-- [版本迭代记录](#版本迭代记录)
 - [关键词 · Keywords](#关键词--keywords)
 - [目录结构](#目录结构)
 - [授权 License](#授权-license)
@@ -176,10 +175,6 @@ python scripts/lookup.py sync                                    # 主文件改�
 ![总览页预览](docs/preview-overview.png)
 
 > L1mind 是一个单文件、离线的思考执行系统：把**工具库存 × 互补制衡的选器机制 × 带闸门的执行流程 × 岗位经验 × 系统手册**放进一个 HTML，并配一个只读查询的 AI Skill。
-
-## 版本迭代记录
-
-- **v1.0.0**（2026-12-29）正式版：矩阵 1547 条（通用工具 / 模型 1326 条 ＋ 岗位经验 221 条）、卡库 244 张（含 12 张岗位思维与架构卡 + 4 张通用骨干卡）；总控 14 页（⓪–⑬）；单一 `l1mind` Skill（`skill/`，含 `SKILL.md`、`scripts/lookup.py`、`assets/` 快照）；多语言 README（中文主 + EN / JA / KO / ES）；双协议授权：代码 MIT + 内容 CC BY-NC-SA 4.0。
 
 ## 关键词 · Keywords
 
