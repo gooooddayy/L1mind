@@ -4,6 +4,7 @@ display_name: L1思考执行体系
 display_name_en: L1mind
 description_zh: L1 思考执行体系（单文件总控）的操作入口：九档定档、六段链路、1547 件思考工具矩阵与 244 张解剖卡的现场查询与落单；含一页看全链路的总览页、57 个岗位的岗位经验地图与系统手册（原理 / 边界 / 版本 / 踩坑）。
 description: Operating manual for the personal "Thinking-Execution System" (思考执行体系·单文件总控.html). Use when a request involves deciding, planning, diagnosing, choosing tools or frameworks, 定档, 配工具, 防错, 复盘, 决策, 选工具, 工具矩阵, 解剖卡, 岗位经验. Provides the nine-tier calibration, six-stage chain, tri-state error gate, stop-proof sentence, and a zero-dependency lookup CLI over the 1547-entry matrix / 244 anatomy cards; ships a one-page overview, a 57-role experience map, and a full manual (intro / principles / process / boundaries / changelog / pitfalls / design rationale).
+description_en: Operating manual for the personal "Thinking-Execution System" (思考执行体系·单文件总控.html). Use when a request involves deciding, planning, diagnosing, choosing tools or frameworks, 定档, 配工具, 防错, 复盘, 决策, 选工具, 工具矩阵, 解剖卡, 岗位经验. Provides the nine-tier calibration, six-stage chain, tri-state error gate, stop-proof sentence, and a zero-dependency lookup CLI over the 1547-entry matrix / 244 anatomy cards; ships a one-page overview, a 57-role experience map, and a full manual (intro / principles / process / boundaries / changelog / pitfalls / design rationale).
 agent_created: true
 version: 1.0.0
 ---
