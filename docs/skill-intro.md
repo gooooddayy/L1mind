@@ -118,7 +118,7 @@ python scripts/lookup.py sync                               # 主文件改后刷
 # 1) 下载并解压：l1mind-skill-v1.0.0.zip → 得到 l1mind/ 文件夹
 # 2) 放到技能目录（Windows）
 #    C:\Users\<用户名>\.workbuddy\skills\l1mind\
-#    目录内应有：SKILL.md、AUDIT.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html、LICENSE、LICENSE-CONTENT
+#    目录内应有：SKILL.md、AUDIT.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html
 # 3) 重启客户端，技能列表出现「L1思考执行体系（l1mind）」
 # 4) 可选验证
 python scripts/lookup.py stats
@@ -150,13 +150,10 @@ python scripts/lookup.py stats
 | 主仓库（GitHub） | https://github.com/gooooddayy/L1mind |
 | 在线总控页（GitHub Pages） | https://gooooddayy.github.io/L1mind/ |
 | Release v1.0.0 | https://github.com/gooooddayy/L1mind/releases/tag/v1.0.0 |
-| Skill 下载（Release 附件，530 KB） | https://github.com/gooooddayy/L1mind/releases/download/v1.0.0/l1mind-skill-v1.0.0.zip |
+| Skill 下载（Release 附件，510 KB） | https://github.com/gooooddayy/L1mind/releases/download/v1.0.0/l1mind-skill-v1.0.0.zip |
 | Skill 下载（仓库内） | https://github.com/gooooddayy/L1mind/blob/main/dist/l1mind-skill-v1.0.0.zip |
 | 其他语言 README | [English](https://github.com/gooooddayy/L1mind/blob/main/README.en.md) · [日本語](https://github.com/gooooddayy/L1mind/blob/main/README.ja.md) · [한국어](https://github.com/gooooddayy/L1mind/blob/main/README.ko.md) · [Español](https://github.com/gooooddayy/L1mind/blob/main/README.es.md) |
-| 反馈与商业授权 | https://github.com/gooooddayy/L1mind/issues |
-| 授权 | 代码 MIT · 内容 CC BY-NC-SA 4.0（个人非商用免费，商业用途需授权） |
-
-**署名格式**：`L1mind · L1 思考执行体系 — https://github.com/gooooddayy/L1mind （CC BY-NC-SA 4.0）`
+| 反馈（Issues） | https://github.com/gooooddayy/L1mind/issues |
 
 ## 十、各渠道短文案
 

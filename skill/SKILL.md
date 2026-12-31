@@ -243,7 +243,3 @@ python scripts/lookup.py --html index.html sync
 - 改矩阵条目数 → 全站数字同步（外壳按钮 / LOOP hint / 页内文字 / `data-title` / `roles` 文案）；改卡库 `kind` 或 `kind2` → 只能取上面 8 个规范值，并重算 `kindFull`。
 - 新增 docsrc 页 → 外层 `LOOP` 与 `document.querySelectorAll('[data-go]')` 按钮同步加项，页面内互链用完整 `.html` 文件名（外壳 `fit()` 会自动映射成 `#id`）。
 - 本 skill 的 `assets/` 快照必须与主文件同版本（`sync` 后可用 `--html assets\… stats` 复核：1547 / 244）。
-
-## 授权
-
-代码（`scripts/lookup.py`）MIT；内容（`SKILL.md`、`assets/` 内嵌的矩阵 / 卡库 / 手册等）CC BY-NC-SA 4.0（署名 — 非商业 — 相同方式共享；衍生须同协议开放）。商业使用需另行取得授权：https://github.com/gooooddayy/L1mind

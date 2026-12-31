@@ -26,7 +26,7 @@
 - [The 14-page control center](#the-14-page-control-center)
 - [Keywords](#keywords)
 - [Repository layout](#repository-layout)
-- [License](#license)
+- [Notes](#notes)
 - [English](#english)
 
 ---
@@ -51,7 +51,7 @@
  #    dist/l1mind-skill-v1.0.0.zip  → yields l1mind/ folder
 # 2) Put it in your skills directory (Windows)
 #    C:\Users\<user>\.workbuddy\skills\l1mind\
-#    Expected inside: SKILL.md, AUDIT.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html (plus LICENSE and LICENSE-CONTENT)
+#    Expected inside: SKILL.md, AUDIT.md, scripts\lookup.py, assets\思考执行体系·单文件总控.html
 # 3) Restart WorkBuddy — "L1思考执行体系（l1mind）" appears in the skill list
 # 4) Verify (optional)
 python scripts/lookup.py stats
@@ -198,8 +198,6 @@ L1mind/
 ├─ docs/
 │  ├─ preview-*.png                        ← page previews
 │  └─ social-preview-1280x640.png          ← social preview
-├─ LICENSE                                 ← code: MIT
-├─ LICENSE-CONTENT                         ← content: CC BY-NC-SA 4.0
 ├─ README.md                               ← Chinese master
 ├─ README.en.md · README.ja.md · README.ko.md · README.es.md
 ├─ .nojekyll                               ← GitHub Pages serves files as-is (no Jekyll build)
@@ -208,16 +206,8 @@ L1mind/
 ```
 
 
-## License
+## Notes
 
-| Part | Covered | License |
-|---|---|---|
-| **Code** | `skill/scripts/lookup.py`, scripts and styles in `index.html` | [MIT](LICENSE) |
-| **Content** | the 1547-entry matrix data, 244 anatomy cards, 57-role experience, system manual, page copy, `skill/SKILL.md`, preview images under `docs/` | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
-
-- **Free (non-commercial)**: personal study, research, non-commercial sharing and modification — attribution, indicate changes, share derivatives under the same license.
-- **Commercial license required**: corporate training, paid courses / communities, client services, SaaS or commercial product integration — open an [issue](https://github.com/gooooddayy/L1mind/issues) or reach [@gooooddayy](https://github.com/gooooddayy). The CC license is non-exclusive; the copyright holder may license separately.
-- **Attribution format**: `L1mind · L1 思考执行体系 — https://github.com/gooooddayy/L1mind (CC BY-NC-SA 4.0)`
 - This is a personal methodology document and toolset; it is not investment, legal, medical or psychological advice — consult the relevant professional for important decisions.
 - The single-file web app runs purely locally, needs no network and uploads nothing; rules live only in your own browser.
 
@@ -241,8 +231,5 @@ L1mind/
 - **Gates that stop sloppy shortcuts**: a convergence gate that blocks premature convergence, a tri-state error gate, and a mandatory "stop-proof sentence" if you stop early: *"doing X next would not change Y, because Z"*.
 - **57-role experience map** (7 families): different roles share the same craft — some lean toward conversion, some toward retention, some toward efficiency, some toward risk control.
 - **Zero-dependency lookup CLI** for agents: `stats / search / pool / card / versions / sync`.
-
-
-**License**: code [MIT](LICENSE) · content [CC BY-NC-SA 4.0](LICENSE-CONTENT). Personal / non-commercial use is free with attribution; commercial use (corporate training, paid courses, client work, SaaS or product integration) needs a separate commercial license — open an issue.
 
 **Keywords**: mental models, thinking models, decision-making framework, cognitive bias checklist, second brain, AI agent skill, WorkBuddy skill, Claude Code skill, single-file HTML, offline, Chinese, Munger 100 mental models, role playbooks, decision journal, problem-solving framework.

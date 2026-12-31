@@ -25,7 +25,7 @@
 - [14 页总控一览](#14-页总控一览)
 - [关键词 · Keywords](#关键词--keywords)
 - [目录结构](#目录结构)
-- [授权 License](#授权-license)
+- [说明](#说明)
 - [English](#english)
 
 ---
@@ -50,7 +50,7 @@
 #    dist/l1mind-skill-v1.0.0.zip  → 解压后得到 l1mind/ 文件夹
 # 2) 放到技能目录（Windows）
 #    C:\Users\<用户名>\.workbuddy\skills\l1mind\
-#    目录内应有：SKILL.md、AUDIT.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html（另含 LICENSE.md、LICENSE-CONTENT.md 两份协议）
+#    目录内应有：SKILL.md、AUDIT.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html
 # 3) 重启 WorkBuddy，技能列表出现「L1思考执行体系（l1mind）」
 # 4) 验证（可选）
 python scripts/lookup.py stats
@@ -198,23 +198,13 @@ L1mind/
 ├─ docs/
 │  ├─ preview-*.png                        ← 页面预览图（overview / manual / rolemap）
 │  └─ social-preview-1280x640.png          ← 仓库分享封面（Social preview）
-├─ LICENSE                                 ← 代码协议：MIT
-├─ LICENSE-CONTENT                         ← 内容协议：CC BY-NC-SA 4.0
 ├─ README.md · README.en.md · README.ja.md · README.ko.md · README.es.md
 ├─ .nojekyll                               ← GitHub Pages 直出（跳过 Jekyll 构建）
 └─ .gitignore                              ← 忽略 .DS_Store / Thumbs.db / *.miora / __pycache__
 ```
 
-## 授权 License
+## 说明
 
-| 部分 | 覆盖范围 | 协议 |
-|---|---|---|
-| **代码** | `skill/scripts/lookup.py`、`index.html` 的脚本与样式 | [MIT](LICENSE) |
-| **内容** | 矩阵 1547 件数据、244 张解剖卡、57 岗位经验、系统手册、页面文案、`skill/SKILL.md`、`docs/` 预览图 | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
-
-- **免费（非商业）**：个人学习、研究、非商业分享与修改 —— 须署名、注明是否改动、衍生作品按同协议共享。
-- **需要商业授权**：企业内训、付费课程 / 社群、对外商业服务、SaaS 或商业产品集成 —— 到 [Issues](https://github.com/gooooddayy/L1mind/issues) 留言或通过 [@gooooddayy](https://github.com/gooooddayy) 联系。CC 授权是非独占的，著作权人可另行授权。
-- **署名格式**：`L1mind · L1 思考执行体系 — https://github.com/gooooddayy/L1mind （CC BY-NC-SA 4.0）`
 - 本项目为个人方法论文档与工具集，不构成投资、法律、医疗、心理等专业意见；重要决定请咨询相应专业人士。
 - 单文件网页纯本地运行、不联网、不上传任何数据；规则只保存在你自己的浏览器里。
 
@@ -238,8 +228,5 @@ L1mind/
 - **Gates that stop sloppy shortcuts**: a convergence gate that blocks premature convergence, a tri-state error gate, and a mandatory "stop-proof sentence" if you stop early: *"doing X next would not change Y, because Z"*.
 - **57-role experience map** (7 families): different roles share the same craft — some lean toward conversion, some toward retention, some toward efficiency, some toward risk control.
 - **Zero-dependency lookup CLI** for agents: `stats / search / pool / card / versions / sync`.
-
-
-**License**: code [MIT](LICENSE) · content [CC BY-NC-SA 4.0](LICENSE-CONTENT). Personal / non-commercial use is free with attribution; commercial use (corporate training, paid courses, client work, SaaS or product integration) needs a separate commercial license — open an issue.
 
 **Keywords**: mental models, thinking models, decision-making framework, cognitive bias checklist, second brain, AI agent skill, WorkBuddy skill, Claude Code skill, single-file HTML, offline, Chinese, Munger 100 mental models, role playbooks, decision journal, problem-solving framework.
