@@ -50,7 +50,7 @@
 #    dist/l1mind-skill-v1.0.0.zip  → 解压后得到 l1mind/ 文件夹
 # 2) 放到技能目录（Windows）
 #    C:\Users\<用户名>\.workbuddy\skills\l1mind\
-#    目录内应有：SKILL.md、AUDIT.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html（另含 LICENSE、LICENSE-CONTENT 两份协议）
+#    目录内应有：SKILL.md、AUDIT.md、scripts\lookup.py、assets\思考执行体系·单文件总控.html（另含 LICENSE.md、LICENSE-CONTENT.md 两份协议）
 # 3) 重启 WorkBuddy，技能列表出现「L1思考执行体系（l1mind）」
 # 4) 验证（可选）
 python scripts/lookup.py stats
