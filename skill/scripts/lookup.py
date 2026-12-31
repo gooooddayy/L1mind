@@ -3,9 +3,9 @@
 """思考执行体系 · 单文件总控.html 只读查询工具（零依赖）。
 
 数据源（按优先级）：
-  1. --html 参数 / 环境变量 SZXT_HTML
+  1. --html 参数 / 环境变量 SZXT_HTML（显式指向的文件不存在会报错退出，不静默回退）
   2. 本技能 assets/ 下的快照副本（随包自带，与仓库根 index.html 同源）
-  3. 本技能 assets/ 下的快照副本
+stats / sync 首行打印「数据源：绝对路径 ｜ md5 前 8 位 ｜ 大小」。
 
 命令：
   stats                                        总览统计
@@ -13,9 +13,10 @@
   pool --f K [--l N] [--limit N]               锁定主用途列后的跨行候选池（03 STEP 1）
   card 名称或关键词                             解剖卡 23 格全文；无卡则输出矩阵条目
   versions                                     九档默认配置（V1–V9）
-  sync                                         把主文件同步到 assets 快照
+  sync --html <主文件>                          校验源文件后覆盖 assets 快照，打印前后 md5
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -48,11 +49,46 @@ LABELS = [
 ]
 
 
-def pick_html(arg=None):
-    for cand in (arg, os.environ.get("SZXT_HTML"), str(ASSET_HTML)):
-        if cand and Path(cand).is_file():
-            return Path(cand)
-    sys.exit("找不到总控 HTML：用 --html 指定路径，或设置环境变量 SZXT_HTML，或先运行 sync。")
+def md5_of(path):
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def pick_html(arg=None, cmd=None):
+    """返回 (路径, 来源标签)。显式给出的路径不存在即报错退出，不静默回退快照。"""
+    if arg:
+        p = Path(arg)
+        if not p.is_file():
+            sys.exit("--html 指向的文件不存在：%s" % p.resolve())
+        return p, "--html"
+    env = os.environ.get("SZXT_HTML")
+    if env:
+        p = Path(env)
+        if not p.is_file():
+            sys.exit("SZXT_HTML 指向的文件不存在：%s" % p.resolve())
+        return p, "SZXT_HTML"
+    if cmd == "sync":
+        sys.exit("sync 需要源文件：先用 --html 指向主文件（例：python scripts/lookup.py --html index.html sync）")
+    if not ASSET_HTML.is_file():
+        sys.exit("找不到随包快照：%s（先运行 sync，或用 --html 指定）" % ASSET_HTML)
+    return ASSET_HTML, "随包快照"
+
+
+def source_line(path, label):
+    st = path.stat()
+    print("数据源：%s ｜ md5 %s ｜ %d B ｜ 来源：%s" % (path.resolve(), md5_of(path)[:8], st.st_size, label))
+
+
+def validate(args):
+    if getattr(args, "l", None) is not None and not 1 <= args.l <= 6:
+        sys.exit("--l 只能是 1–6")
+    if getattr(args, "f", None) is not None and not 0 <= args.f <= 5:
+        sys.exit("--f 只能是 0–5（0 解释 / 1 拆解 / 2 生成 / 3 选择 / 4 防错 / 5 警示）")
+    if getattr(args, "limit", None) is not None and args.limit < 0:
+        sys.exit("--limit 不能为负数（0 表示不截断）")
 
 
 def load(path):
@@ -168,10 +204,6 @@ def cmd_search(matrix, cards, args):
 
 
 def cmd_pool(matrix, cards, args):
-    if args.f is None:
-        sys.exit("pool 必须带 --f K（0 解释 / 1 拆解 / 2 生成 / 3 选择 / 4 防错 / 5 警示）")
-    if not 0 <= args.f <= 5:
-        sys.exit("--f 只能是 0–5")
     rows = [m for m in matrix if args.f in m["f"] and (args.l is None or m["l"] == args.l)]
     print("锁定主用途列【%s】%s：跨行候选 %d 条（★=有解剖卡）" % (
         FUNCS[args.f], ("· 仅 L%d" % args.l) if args.l else "· 全部 6 层", len(rows)))
@@ -239,17 +271,26 @@ def cmd_versions(text):
         print("%s %s ｜ 主优化：%s ｜ 发散：%s ｜ 预算：%s ｜ 门：%s" % m.groups())
 
 
-def cmd_sync(html_path):
+def cmd_sync(src):
+    if src.resolve() == ASSET_HTML.resolve():
+        sys.exit("源文件就是 assets 快照本身，无需同步：%s" % src.resolve())
+    raw = src.read_text(encoding="utf-8", errors="ignore")
+    if "const DATA = [" not in raw:
+        sys.exit("拒绝同步：源文件里找不到矩阵 DATA（const DATA = [）：%s" % src.resolve())
+    old = md5_of(ASSET_HTML) if ASSET_HTML.is_file() else "(无)"
     ASSET_HTML.parent.mkdir(parents=True, exist_ok=True)
-    if html_path.resolve() == ASSET_HTML.resolve():
-        sys.exit("当前用的已经是 assets 快照，无需同步。")
-    shutil.copyfile(html_path, ASSET_HTML)
-    print("已同步快照：%s → %s" % (html_path, ASSET_HTML))
+    shutil.copyfile(src, ASSET_HTML)
+    new, src_md5 = md5_of(ASSET_HTML), md5_of(src)
+    print("数据源：%s ｜ md5 %s ｜ %d B ｜ 来源：sync 源文件" % (src.resolve(), src_md5[:8], src.stat().st_size))
+    print("已同步快照：%s → %s" % (src.resolve(), ASSET_HTML.resolve()))
+    print("快照 md5：%s → %s ｜ 与源一致：%s" % (old, new, "是" if new == src_md5 else "否"))
+    if new != src_md5:
+        sys.exit("同步后快照 md5 与源不一致，请检查磁盘。")
 
 
 def main():
     p = argparse.ArgumentParser(description="思考执行体系·单文件总控 查询工具")
-    p.add_argument("--html", default=None, help="总控 HTML 路径（默认读固定路径或 assets 快照）")
+    p.add_argument("--html", default=None, help="总控 HTML 路径（不指定读随包快照；指定的文件不存在会报错退出）")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("stats")
@@ -273,12 +314,14 @@ def main():
     sub.add_parser("sync")
 
     args = p.parse_args()
-    path = pick_html(args.html)
+    validate(args)
+    path, label = pick_html(args.html, args.cmd)
     if args.cmd == "sync":
         cmd_sync(path)
         return
     text, matrix, cards = load(path)
     if args.cmd == "stats":
+        source_line(path, label)
         cmd_stats(text, matrix, cards)
     elif args.cmd == "search":
         cmd_search(matrix, cards, args)
